@@ -1,3 +1,4 @@
+import { riverPhoto } from './river-photos';
 import { avatarFor } from './file-registry.mjs';
 import { loadImageManifest, assetFor, variantUrl, featuredImageUrl, displayVariants, pickDisplay } from './legacy-images.mjs';
 import type { PostItem } from './directus';
@@ -68,7 +69,7 @@ export function imageCount(post: PostItem): number {
 
 /** "Popular" = real guides with a photo, a written excerpt and plenty of photography. */
 export function popularRivers(posts: PostItem[], n: number): PostItem[] {
-  const rivers = posts.filter((p) => p.kind === 'river' && p.featured_image_url && p.slug);
+  const rivers = posts.filter((p) => p.kind === 'river' && p.featured_image_url && p.slug && !('representative' in (riverPhoto(p.slug) ?? {})));
   const scored = rivers
     .map((p) => ({ p, s: imageCount(p) * 3 + Math.min((p.content || '').length / 1500, 8) + (p.class_label ? 1 : 0) }))
     .sort((a, b) => b.s - a.s);
@@ -99,7 +100,7 @@ export function classBuckets(posts: PostItem[]) {
 }
 
 export const SITE_NAV = [
-  { href: '/category/chile/', label: 'Rivers' },
+  { href: '/rivers/', label: 'Rivers' },
   { href: '/map-of-chile/', label: 'Map' },
   { href: '/history-of-first-descents/', label: 'First descents' },
   { href: '/dedication/', label: 'Dedication' },

@@ -111,7 +111,7 @@ main {
   margin-inline: auto;
 }
 
-.prose > :not(.hero):not(.article-body):not(.prose-header) {
+.prose > :where(:not(.hero):not(.article-body):not(.prose-header)) {
   width: min(var(--content-max), 100%);
   margin-inline: auto;
 }
@@ -234,3 +234,11 @@ main {
   max-width: 100% !important;
   height: auto !important;
 }
+
+.browse-links { display:flex; flex-wrap:wrap; gap:.65rem 1.3rem; margin:1rem 0 1.5rem; }
+.prose > .guide-opening, .prose > .related-rivers { width:100%; max-width:var(--hero-max); margin:1.5rem auto; }
+.guide-opening { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:1.5rem; align-items:start; }
+.guide-opening .river-feature { width:100%; margin:0; }
+.related-rivers section { margin:2rem 0; }
+.related-rivers .river-cards { padding:0; }
+@media(max-width:760px){ .guide-opening { grid-template-columns:1fr; } }

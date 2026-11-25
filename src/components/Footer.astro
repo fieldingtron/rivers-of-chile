@@ -7,6 +7,7 @@ const { t, href, spanish } = createSiteUI(Astro.url.pathname);
   <div class="site-footer-inner">
     <p>{t("Rivers of Chile — a field guide.", "Rivers of Chile — guía de ríos.")}</p>
     <nav class="site-nav" aria-label={t("Footer","Pie de página")}>
+      <a href={href('/photo-credits/')}>{t('Photo credits','Créditos fotográficos')}</a>
       <a href={href("/dedication/")}>{t("Dedication", "Dedicatoria")}</a>
       <a href={href("/about-authors/")}>{t("Authors", "Autores")}</a>
       <a href={href("/hardcopy-guidebook/")}>{t("Hardcopy guidebook", "Guía impresa")}</a>

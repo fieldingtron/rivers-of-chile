@@ -30,7 +30,7 @@ const classes = [
     <h1>{t("Every river we’ve run,", "Los ríos que hemos bajado,")}<br />{t("from the Andes to the sea.", "desde los Andes hasta el mar.")}</h1>
     <div class="cta">
       <a class="btn primary" href={href("/map-of-chile/")}>{t("Explore the map", "Explorar el mapa")}</a>
-      <a class="btn" href={href("/category/chile/")}>{t("Find a river", "Buscar un río")}</a>
+      <a class="btn" href={href("/rivers/")}>{t("Find a river", "Buscar un río")}</a>
     </div>
   </div>
   <a class="credit" href={href(`/${hero.slug}/`)}>{hero.title} · {t("Class", "Clase")} {hero.class_label} →</a>
@@ -64,7 +64,7 @@ const classes = [
     </div>
   </section>
   <section class="block">
-    <div class="head"><h2>{t("Featured guides", "Guías destacadas")}</h2><a href={href("/category/chile/")}>{t("All rivers →", "Todos los ríos →")}</a></div>
+    <div class="head"><h2>{t("Featured guides", "Guías destacadas")}</h2><a href={href("/rivers/")}>{t("All rivers →", "Todos los ríos →")}</a></div>
     <div class="strip">
       {featured.slice(1).map((p: any) => (
         <a class="tile" href={href(`/${p.slug}/`)}>

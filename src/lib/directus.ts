@@ -1,3 +1,4 @@
+import { riverPhoto } from './river-photos';
 import { defaultLanguage, type Language } from './languages';
 import { taxonomyName } from './spanish';
 /**
@@ -247,7 +248,10 @@ export async function getPosts(language: Language = defaultLanguage): Promise<Po
   await loadAvatars();
   applyFileFields(items);
   const photos = loadImageManifest();
-  for (const item of items) item.featured_image_url = guidePhoto(photos, item);
+  for (const item of items) {
+    const selection = item.kind === 'river' ? riverPhoto(item.slug) : undefined;
+    item.featured_image_url = selection?.image ?? guidePhoto(photos, item);
+  }
   return localizedItems(requirePublished(items, 'roc_posts'), language, 'posts').sort((a, b) => a.title.localeCompare(b.title));
 }
 
@@ -293,7 +297,9 @@ export const RESERVED_SLUGS = new Set([
   'category',
   'tag',
   'news',
-  'rivers',
+  'region',
+  'class',
+  'photo-credits',
   'robots.txt',
   'sitemap',
   'sitemap-index',
