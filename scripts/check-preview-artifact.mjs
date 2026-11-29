@@ -56,6 +56,7 @@ assert.ok(redirects.some((line) => line.startsWith('/river/')), 'Missing /river/
 assert.ok(!redirects.some((line) => /^\/\*\s+\/(?:index\.html)?\s+200\s*$/.test(line)), 'Unexpected SPA catch-all in redirects');
 
 const files = fs.readdirSync(root, { recursive: true });
+assert.ok(!files.some(file => path.basename(file) === 'photo-desk.html'), 'Editorial photo desk shipped in site build');
 const forbidden = [process.env.DIRECTUS_BUILD_TOKEN, process.env.DIRECTUS_ADMIN_TOKEN].filter(Boolean);
 for (const file of files) {
   const abs = path.join(root, file);
