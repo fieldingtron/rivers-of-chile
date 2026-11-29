@@ -208,7 +208,7 @@ function collections() {
         field('take_out', 'text'),
         field('length_km', 'float'),
         field('gradient', 'string'),
-        field('season', 'string'),
+        field('season', 'string', { hidden: true, readonly: true }),
         field('last_verified', 'date', { interface: 'datetime' }),
         field('lat', 'float'),
         field('lng', 'float'),

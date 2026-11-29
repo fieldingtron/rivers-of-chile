@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMON = ("title", "content", "seo_title", "seo_description")
-ARTICLE_FIELDS = ("excerpt", "put_in", "take_out", "gradient", "season")
+ARTICLE_FIELDS = ("excerpt", "put_in", "take_out", "gradient")
 ARTICLE_KEYS = ", ".join(f"'{field}'" for field in ARTICLE_FIELDS)
 FIELDS = {"pages": COMMON, "posts": COMMON + ARTICLE_FIELDS}
 TABLES = {"pages": "roc_i18n.roc_page_translations", "posts": "roc_i18n.roc_post_translations"}
@@ -99,7 +99,7 @@ def export(language):
     for kind, fields in FIELDS.items():
         translated = f"jsonb_build_object({', '.join(f"'{f}', t.{f}" for f in fields)})"
         if kind == "pages":
-            translated += " || coalesce(nullif(to_jsonb(t)->'article_data', 'null'::jsonb), '{}'::jsonb)"
+            translated += " || (coalesce(nullif(to_jsonb(t)->'article_data', 'null'::jsonb), '{}'::jsonb) - 'season')"
         result = sql(f"""
           SELECT coalesce(json_object_agg(s.slug, jsonb_strip_nulls({translated}) ORDER BY s.slug), '{{}}')
           FROM roc_i18n.translation_status s

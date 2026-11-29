@@ -1,6 +1,7 @@
 import { riverPhoto } from './river-photos';
 import { defaultLanguage, type Language } from './languages';
 import { taxonomyName } from './spanish';
+import { classCategoryName, romanClassLabel } from './river-class.mjs';
 /**
  * Directus API client for the Rivers of Chile static site.
  * Hosted builds fetch published roc_* collections over HTTPS with a scoped
@@ -72,12 +73,10 @@ export interface PostItem {
   class_max?: number | null;
   class_label?: string | null;
   class_grade?: string | null;
-
   put_in?: string | null;
   take_out?: string | null;
   length_km?: number | null;
   gradient?: string | null;
-  season?: string | null;
   last_verified?: string | null;
   lat?: number | null;
   lng?: number | null;
@@ -312,6 +311,7 @@ export async function getPosts(language: Language = defaultLanguage): Promise<Po
   applyFileFields([...posts, ...articles]);
   const photos = loadImageManifest();
   for (const item of [...posts, ...articles]) {
+    if (item.kind === 'river') item.class_label = item.class_grade ?? romanClassLabel(item.class_label);
     const selection = item.kind === 'river' ? riverPhoto(item) : undefined;
     item.featured_image_url = selection?.image ?? guidePhoto(photos, item);
   }
@@ -339,7 +339,7 @@ export async function getPages(language: Language = defaultLanguage): Promise<Pa
 export async function getCategories(es = false): Promise<CategoryItem[]> {
   const items = await fetchDirectus<CategoryItem>('roc_categories');
   const published = items.filter((item) => item.status === 'published' || !item.status);
-  return es ? published.map((item) => ({...item, name: taxonomyName(item.name)})) : published;
+  return published.map((item) => ({...item, name: classCategoryName(item.slug, es) ?? (es ? taxonomyName(item.name) : item.name)}));
 }
 
 export async function getTags(es = false): Promise<TagItem[]> {

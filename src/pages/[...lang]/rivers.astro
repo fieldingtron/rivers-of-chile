@@ -13,7 +13,7 @@ const posts = await getPosts(language);
 const guides = posts.filter(p => p.kind === 'river').sort((a,b) => a.title.localeCompare(b.title, language));
 const title = t('River directory', 'Directorio de ríos');
 ---
-<BaseLayout title={title} breadcrumb={title} description={t('Find river guides by region or whitewater difficulty, browse the map, or look up a river by name.', 'Busca guías por región o dificultad, consulta el mapa o encuentra un río por su nombre.')}>
+<BaseLayout mainClass="river-browser" title={title} breadcrumb={title} description={t('Find river guides by region or whitewater difficulty, browse the map, or look up a river by name.', 'Busca guías por región o dificultad, consulta el mapa o encuentra un río por su nombre.')}>
   <h1 class="page-title">{title}</h1>
   <nav class="browse-links" aria-label={title}>
     <a id="region" href={href('/region/')}>{t('By region','Por región')}</a>

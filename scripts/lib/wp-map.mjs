@@ -180,7 +180,6 @@ export function mapPost(post, { categoriesById, mediaById, authorsByWpId }) {
     take_out: null,
     length_km: null,
     gradient: null,
-    season: null,
     last_verified: null,
     lat: null,
     lng: null,

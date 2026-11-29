@@ -2,6 +2,7 @@ import { riverPhoto } from './river-photos';
 import { avatarFor } from './file-registry.mjs';
 import { loadImageManifest, assetFor, variantUrl, featuredImageUrl, displayVariants, pickDisplay } from './legacy-images.mjs';
 import type { PostItem } from './directus';
+import { classNumbers } from './river-class.mjs';
 
 const manifest = loadImageManifest();
 
@@ -127,9 +128,9 @@ export function regionGuideLabel(post: PostItem): string {
   return 'Chile';
 }
 
-/** Solid badge color by the highest class number in a label such as "3-5". */
+/** Solid badge color by the highest difficulty in a river's class label. */
 export function classBadgeColor(label?: string | null): string {
-  const nums = String(label || '').match(/\d+(?:\.\d+)?/g)?.map(Number) || [];
+  const nums = classNumbers(label);
   const max = nums.length ? Math.max(...nums) : 0;
   if (max >= 5) return '#dc2626';
   if (max >= 4) return '#ea580c';
@@ -161,10 +162,4 @@ export function guideRegions(post: PostItem): string[] {
     .filter((slug): slug is string => Boolean(slug && REGIONS[slug]));
 }
 
-export function guideClasses(post: PostItem): string[] {
-  const categories = (post.legacy_categories || []).filter(slug => /^class-[1-6]$/.test(slug));
-  if (categories.length) return categories;
-  const min = Number(post.class_min || post.class_max);
-  const max = Number(post.class_max || post.class_min);
-  return [1, 2, 3, 4, 5, 6].filter(n => n >= min && n <= max).map(n => 'class-' + n);
-}
+export { guideClasses } from './river-class.mjs';

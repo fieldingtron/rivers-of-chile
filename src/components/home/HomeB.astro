@@ -6,7 +6,7 @@ import { taxonomyName } from '../../lib/spanish';
 const navigationLabels: Record<string, string> = {"Rivers": "Ríos", "Region":"Región", "Difficulty":"Dificultad", "Map": "Mapa", "First descents": "Primeros descensos", "Dedication": "Dedicatoria", "Authors": "Autores"};
 const { t, href, spanish } = createSiteUI(Astro.url.pathname);
 import HomeLinks from '../HomeLinks.astro';
-import { regionLabel, regionList, excerptOf, imageAt, fullImage, popularRivers, SITE_NAV } from '../../lib/home';
+import { regionLabel, regionList, excerptOf, imageAt, fullImage, popularRivers, SITE_NAV, guideClasses } from '../../lib/home';
 const { posts } = Astro.props;
 const rivers = posts.filter((p: any) => p.kind === 'river');
 const featured = popularRivers(posts, 7);
@@ -15,11 +15,11 @@ const regions = regionList(rivers);
 const max = Math.max(...regions.map((r) => r.count));
 const stories = posts.filter((p: any) => p.kind !== 'river').slice(0, 3);
 const classes = [
-  { slug: 'class-2', label: 'II', n: rivers.filter((p: any) => Number(p.class_max) === 2 || (p.legacy_categories || []).includes('class-2')).length },
-  { slug: 'class-3', label: 'III', n: rivers.filter((p: any) => (p.legacy_categories || []).includes('class-3')).length },
-  { slug: 'class-4', label: 'IV', n: rivers.filter((p: any) => (p.legacy_categories || []).includes('class-4')).length },
-  { slug: 'class-5', label: 'V', n: rivers.filter((p: any) => (p.legacy_categories || []).includes('class-5')).length }
-];
+  { slug: 'class-2', label: 'II' },
+  { slug: 'class-3', label: 'III' },
+  { slug: 'class-4', label: 'IV' },
+  { slug: 'class-5', label: 'V' }
+].map(entry => ({ ...entry, n: rivers.filter(p => guideClasses(p).includes(entry.slug)).length }));
 ---
 <header class="top">
   <a class="logo" href={href("/")}>RIVERS <b>OF</b> CHILE</a>

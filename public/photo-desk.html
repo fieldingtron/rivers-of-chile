@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rivers of Chile · Photo Desk Review Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0f141a;
+      --bg-surface: #161e27;
+      --bg-surface-elevated: #1e2936;
+      --bg-surface-hover: #263445;
+      --border-subtle: #2b394a;
+      --border-strong: #3e5066;
+      --text-main: #f0f4f8;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-teal: #14b8a6;
+      --accent-teal-dark: #0f766e;
+      --accent-cyan: #06b6d4;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --accent-blue: #3b82f6;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Source Serif 4', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal-dark));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      font-size: 16px;
+      box-shadow: 0 2px 8px rgba(20, 184, 166, 0.3);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .stat-pill strong {
+      color: var(--text-main);
+    }
+
+    .stat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent-teal);
+      color: #042f2e;
+    }
+
+    .btn-primary:hover {
+      background: #2dd4bf;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-success {
+      background: #065f46;
+      color: #6ee7b7;
+      border: 1px solid #047857;
+    }
+    .btn-success:hover, .btn-success.active {
+      background: #047857;
+      color: #fff;
+    }
+
+    .btn-amber {
+      background: #78350f;
+      color: #fde68a;
+      border: 1px solid #b45309;
+    }
+    .btn-amber:hover, .btn-amber.active {
+      background: #b45309;
+      color: #fff;
+    }
+
+    .app-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    aside {
+      width: 320px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-search-box {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-teal);
+    }
+
+    .filter-tabs {
+      display: flex;
+      padding: 8px 12px 4px;
+      gap: 4px;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow-x: auto;
+    }
+
+    .filter-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-tab.active {
+      background: var(--bg-surface-elevated);
+      color: var(--accent-teal);
+    }
+
+    .river-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      list-style: none;
+    }
+
+    .river-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 0.15s;
+      margin-bottom: 2px;
+      border: 1px solid transparent;
+    }
+
+    .river-item:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .river-item.active {
+      background: var(--bg-surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .river-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .river-item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .river-item-meta {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-ready { background: #064e3b; color: #6ee7b7; border: 1px solid #059669; }
+    .badge-permission { background: #451a03; color: #fcd34d; border: 1px solid #b45309; }
+    .badge-needed { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
+    .badge-approved { background: #047857; color: #ffffff; }
+
+    main {
+      flex: 1;
+      background: var(--bg-base);
+      overflow-y: auto;
+      padding: 28px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .river-header-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .river-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .river-main-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .river-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: var(--bg-surface-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .reach-location-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .reach-location-box strong {
+      color: var(--accent-cyan);
+    }
+
+    details.guide-accordion {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    details.guide-accordion summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-muted);
+      outline: none;
+      user-select: none;
+    }
+
+    details.guide-accordion summary:hover {
+      color: var(--text-main);
+    }
+
+    .guide-text-body {
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      white-space: pre-line;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .view-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-group {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 3px;
+      display: flex;
+      gap: 2px;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: var(--bg-surface-elevated);
+      color: var(--accent-teal);
+    }
+
+    .candidates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 20px;
+    }
+
+    .candidate-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s;
+    }
+
+    .candidate-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .candidate-card.is-approved {
+      border-color: var(--accent-emerald);
+      box-shadow: 0 0 0 1px var(--accent-emerald);
+    }
+
+    .candidate-image-frame {
+      position: relative;
+      background: #000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      min-height: 250px;
+    }
+
+    .candidate-image-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .candidate-image-frame:hover img {
+      transform: scale(1.015);
+    }
+
+    .ratio-pill-overlay {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 20, 26, 0.85);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 11px;
+      font-family: var(--font-mono);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #e2e8f0;
+    }
+
+    .candidate-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .candidate-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .candidate-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .candidate-caption-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-style: italic;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    .provenance-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .provenance-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1.4;
+    }
+
+    .provenance-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      min-width: 80px;
+    }
+
+    .provenance-val {
+      color: var(--text-muted);
+    }
+
+    .candidate-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pending-placeholder-card {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pending-icon {
+      font-size: 32px;
+      opacity: 0.7;
+    }
+
+    .pending-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .pending-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 500px;
+      line-height: 1.5;
+    }
+
+    .feedback-drawer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .feedback-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .feedback-status-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .feedback-textarea {
+      width: 100%;
+      height: 90px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .feedback-textarea:focus {
+      border-color: var(--accent-teal);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f766e;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">RC</div>
+      <div>
+        <div class="brand-title">Rivers of Chile · Photo Desk</div>
+        <div class="brand-subtitle">Interactive Candidate Review & Provenance Portal</div>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-pill">
+        <span class="stat-dot" style="background: var(--accent-emerald);"></span>
+        <span>Ready: <strong>1</strong></span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-dot" style="background: var(--accent-amber);"></span>
+        <span>Awaiting Permission: <strong>4</strong></span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-dot" style="background: var(--text-dim);"></span>
+        <span>Seeking Photo: <strong>17</strong></span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-dot" style="background: var(--accent-teal);"></span>
+        <span>Reviewed: <strong id="stat-reviewed-count">0</strong> / 21</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-secondary" id="btn-export-json" title="Download JSON feedback data">💾 Export JSON</button>
+      <button class="btn btn-primary" id="btn-copy-feedback" title="Copy Markdown report to paste into agent chat">📋 Copy Feedback Report</button>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <aside>
+      <div class="sidebar-search-box">
+        <input type="text" class="search-input" id="search-input" placeholder="Search river, class, region...">
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All (21)</button>
+        <button class="filter-tab" data-filter="permission">Permission (4)</button>
+        <button class="filter-tab" data-filter="needed">Seeking (17)</button>
+        <button class="filter-tab" data-filter="approved">Approved (<span id="tab-approved-count">0</span>)</button>
+      </div>
+
+      <ul class="river-list" id="river-list"></ul>
+    </aside>
+
+    <main id="main-content"></main>
+  </div>
+
+  <div class="modal-backdrop" id="lightbox-modal">
+    <button class="modal-close" id="modal-close">&times;</button>
+    <img src="" alt="Enlarged preview" class="modal-img" id="modal-img">
+  </div>
+
+  <div class="toast" id="toast-notification">Feedback copied to clipboard!</div>
+
+  <script>
+    const RIVERS = [{"slug": "estero-coilaco", "name": "Estero Coilaco", "route": "https://riversofchile.pages.dev/estero-coilaco/", "status": "Permission needed", "location": "Coilaco duck-and-huck waterfall with Evan Garcia and Fred", "source": "https://egcreekin.blogspot.com/2008/11/more-pucon-goods.html", "credit": "Photographer uncredited; published by Evan Garcia", "license": "Publication and cropping permission unconfirmed", "drainage": "Trancura / Huife drainage near Puc\u00f3n", "candidates": [{"id": "cand-1", "title": "Candidate 1: Canyon Setting (Wide Perspective)", "fullImage": "river-photos/estero-coilaco-ai-illustration-canyon-setting-full.jpg", "cropImage": "river-photos/estero-coilaco-ai-illustration-canyon-setting-crop.jpg", "absFullImage": "/Users/fieldsmarshall/.gemini/antigravity/brain/77b8f42e-632b-4eff-a91e-573fc45e05aa/estero-coilaco-ai-illustration-canyon-setting-full.jpg", "absCropImage": "/Users/fieldsmarshall/.gemini/antigravity/brain/77b8f42e-632b-4eff-a91e-573fc45e05aa/estero-coilaco-ai-illustration-canyon-setting-crop.jpg", "caption": "Estero Coilaco plunging 9\u201310 meters at the \"Duck and Huck\" waterfall into a volcanic pool before entering the continuous downstream boulder gorge near Puc\u00f3n.", "fromGuide": "9\u201310 meter vertical waterfall, narrow low-volume creek (~150\u2013300 CFS), horizontal tree over lip, continuous boulder bed downstream, Puc\u00f3n/Huife setting.", "inferred": "Valdivian temperate rainforest flora (colihue bamboo, coig\u00fce canopy, mosses), dark basaltic bedrock, soft overcast mountain light, paddler placement in pool for scale."}, {"id": "cand-2", "title": "Candidate 2: Lip & \"Duck and Huck\" Action (Action Perspective)", "fullImage": "river-photos/estero-coilaco-ai-illustration-lip-action-full.jpg", "cropImage": "river-photos/estero-coilaco-ai-illustration-lip-action-crop.jpg", "absFullImage": "/Users/fieldsmarshall/.gemini/antigravity/brain/77b8f42e-632b-4eff-a91e-573fc45e05aa/estero-coilaco-ai-illustration-lip-action-full.jpg", "absCropImage": "/Users/fieldsmarshall/.gemini/antigravity/brain/77b8f42e-632b-4eff-a91e-573fc45e05aa/estero-coilaco-ai-illustration-lip-action-crop.jpg", "caption": "A kayaker ducking under the signature horizontal tree at the lip of the 9\u201310 meter drop on Estero Coilaco near Puc\u00f3n.", "fromGuide": "\"Duck and huck\" ducking move under horizontal tree trunk across the lip of the 9\u201310 m falls, low creek volume, seal launch / lip entry.", "inferred": "Paddler posture ducking tight to the deck, generic red helmet and creeking PFD, laminar lip break, wet rock and bamboo rim foliage."}], "guideText": "Estero Coilaco     Class 5     \u00b7 Kurt Casey    \u00b7  2009-10-03         Class  5      Country  Chile             Another run in Pucon area this one is pretty small and is therefore called an Estero instead of a Rio. Apart from the Ojos de Carburgua and the infamous \u201cMP\u201d this is probably the most popular park and huck.\nFrom Pucon cross the Trancura over Puente Meterenehue and continue 8 KM and make the turn to Huife. From here it is 4.8 KM thru town of San Pedro to takeout bridge over Coilaco. To reach put in continue towards Huife 500 meters and take right turn towards Laguna San Jorge. Go approximately 2 km to where bridge crosses the creek.\nIt is 1 KM of meandering flatwater from here to \u201cduck and huck\u201d which is a 9-10 meter falls that requires you to duck at the lip under a tree growing out horizontally. The approach to the falls needs to be portaged due to log jam so best to seal launch in just above the lip.\nBelow the falls the river passes through a colihue thicket (bamboo) than begins a screaming 1 KM super continuous rapid with almost no possibilities of any eddy. Be very very careful in this section due to logs and by no means flip over in the razor sharp jumble of rocks.\nan option instead of taking out at bridge is to continue another 2 plus km down to Liucura and run several km\u2019s of nice class 3 whitewater to takeout at Puente Liucura.\nI am going to call the creek class 5 but not sure if that is really the right call. Volume is low around 150-300 CFS and creek is usually running after intense periods of rain, in winter, or in peak spring run off (October-november and sometimes December)\nCreek was found and first run by Robby Dastin on a scouting mission in 2004.\nNearby rivers include Desague, Carhuello, turbio, Palguin, Trancura, Liucura, Maichin\nCategories:  chile  ,  class 5  ,  pucon  ,  waterfalls         Comments"}, {"slug": "rio-enco", "name": "R\u00edo Enco", "route": "https://riversofchile.pages.dev/rio-enco/", "status": "Permission needed", "location": "Trilog\u00eda rafting photograph on the operator\u2019s R\u00edo Enco page", "source": "https://www.weneaventuras.com/rafting-familiar-trilogia", "credit": "Photographer uncredited; published by We\u00f1e Aventuras", "license": "Publication and cropping permission unconfirmed", "drainage": "Connecting Lago Panguipulli to Lago Ri\u00f1ihue, Region XIV", "guideText": "Rio Enco     Class 2    \u00b7 Region XIV De Los Rios    \u00b7 John Foss    \u00b7  2009-10-22         Class  2     Region  Region XIV De Los Rios     Country  Chile             Like the beads of a lapis lazuli necklace, Lagos Ri\u00f1ihue, Panguipulli, Neltume and Pirehuico are linked together by the Rios San Pedro, Enco, Neltume, and Fuy. For beginning kayakers, the Enco is a good place to practice the basics of ferry angles, eddy turns, bracing, and rolling, with little manuevering required in the wide-open rapids. At high water, you\u2019ll find some glassy surfing waves to shred. Rafters will enjoy this placid float amidst beautiful surroundings where vegetation, not rock, lines the river. The low profile summits of Volc\u00e1ns Mocho (2422 m) and Choshuenco (2415 m) loom in the distance. Stay away from the river in January. The obnoxious, biting black flies, colihuachos, have a voracious appetite.\nFrom Lanco, 763 km south of Santiago, drive east to Panguipulli on CH 203. Travel on a gravel road around the north side of Lago Panguipulli to Choshuenco. Continue south and put in where the river exits Lago Panguipulli. From Puc\u00f3n take the shortcut south to Lago Panguipulli via Villarica and Lican Ray. To find the take-out, drive 11 km downstream to a point where the road descends to river level. Turn right at an obscure pull-out just above the inlet to Lago Ri\u00f1ihue.\nLike the nearby Rio Tolten, the Enco is another fisherman\u2019s. On a summer day you are likely to find wooden dorys navigating its course with intrepid fisherman casting from their decks while a guide  manouvers the boat.\nThe class 2 river can be run year round with high water in winter and spring months. Flows can reach 4000 CFS but with gentle gradient of 16 FPM,  this 10 km stretch provides for a relaxing  float on big blue wave trains.\nCategories:  chile  ,  class 2  ,  Region XIV De Los Rios         Comments"}, {"slug": "rio-figueroa", "name": "R\u00edo Figueroa", "route": "https://riversofchile.pages.dev/rio-figueroa/", "status": "Permission needed", "location": "Rafting on the R\u00edo Figueroa near La Junta; rapid unconfirmed", "source": "https://www.tripadvisor.com/LocationPhotoDirectLink-g4037284-d6677202-i376552505-Yagan_Expeditions-La_Junta_Aisen_Region.html", "credit": "Photographer unconfirmed; Yagan Expeditions listing", "license": "Publication and cropping permission unconfirmed", "drainage": "Palena drainage near La Junta, bordering Parque Nacional Queulat", "guideText": "R\u00edo Figueroa     Class 4    \u00b7 Region X    \u00b7 Kurt Casey    \u00b7  2009-10-24         Class  4     Region  Region X     Country  Chile\nBordering the northern edge of Parque Nacional Queulat, the R\u00edo Figueroa flows through a beautiful valley of old growth forest. Cordillera Queulat and Sierra Negra peek above the horizon.\nExcluding some excellent drops in the gorge above Puente Figueroa (which is on Rio Pico), most of the run contains intermittent class II-III boulder garden rapids. If you put in on Lago Verde (elevation 260 meters), a big class V rapid must be negotiated just above the confluence with the main stem. You can preview most of the run from the road parallels the river, except for a short, narrow canyon towards the bottom. Below the take-out, the river flows class II for many kilometers down to Lago Rosselot.\nFrom La Junta, 151 km south of Chait\u00e9n, drive east approximately 60 km towards Lago Verde.. Put in either at Lago Verde (260 meters elevation) or in the meadow at the confluence of the R\u00edo de Los Nevados and R\u00edo Pico (elevation 290 meters). Take out 10 km downstream from Puente Figueroa along the road at elevation 200 meters. The 12 km stretch beginning on the Rio Pico put-in has average drop of 40 FPM and best run in spring and early summer months before the Pico gets too low. This signifies a level at the takeout of 1500 to 2500 CFS.\nThis class II\u2022IV+ run has wilderness feel but it is somewhat roadside and due to its length makes for good multi-day option. If you choose to go further there are additional takeout options but where the road leaves the river you will be committed to floating into Lago Rooselot and crossing a few km to the exit side of the lake.\nNote below Lago Rosselot the river continues down to the Carretera Austral. This 12 km stretch sports some world class fishing and is home to several lodges. It is mostly class 2 with one distinct class 4 drop a few km\u2019s into the run. Takeout on lower stretch is at Puente Rooselot. Put in at a boat launch just below a bridge at exit of lake beside Puente Rooselot # 1.\nTopo mpas titled R\u00edo Figueroa, Lago Verde\nCategories:  chile  ,  class 4  ,  Region X         Comments"}, {"slug": "rio-gonzalez", "name": "R\u00edo Gonz\u00e1lez", "route": "https://riversofchile.pages.dev/rio-gonzalez/", "status": "Permission needed", "location": "Estero Las Tragedias approaching R\u00edo Gonz\u00e1lez; exact run unconfirmed", "source": "https://www.flickr.com/photos/monolive/55278531805/", "credit": "monolive", "license": "Publication and cropping permission unconfirmed", "drainage": "Caj\u00f3n de Gonz\u00e1lez, Region VI, Tinguiririca headwaters", "guideText": "R\u00edo Gonz\u00e1lez     Class 5    \u00b7 Region VI    \u00b7 John Foss    \u00b7  2009-09-06         Class  5     Region  Region VI     Country  Chile             For ambitious boat hikers, Caj\u00f3n de Gonz\u00e1lez is an outstanding whitewater gem featuring adrenaline packed rapids from start to finish. Below two runnable 3 m waterfalls on Estero de Las Tragedias, the action heats up when the canyon walls narrow. The crux of the trip occurs in the middle of the run, where the gradient increases to 50 mpk turning continuous pool-drop rapids into awesome class V+ cascades. The biggest drops can be casually reconnoitered from the trail, but require careful inspection due to the presence of sieves and undercuts.\nOn our first descent, Clay Wright, Josh Lowry, and I rented horses from a local  huaso  named Fredy for our 17 km hike, after waiting two days for the rain and his soccer match to end. The quality of the whitewater makes this strenuous jaunt well-worth the effort. I suggest you run the 4.5 km segment of the Gonz\u00e1lez with an empty boat after stashing your food and gear at the confluence with the R\u00edo La Zorra which forms the R\u00edo Los Sauces. The next day you can continue your journey down the easier Los Sauces with a heavy boat. On our trip we bivied on a beautiful promontory overlooking the confluence of these two rivers after foraging in grove of cherry trees to supplement our meager rations.\nRefer to the \u00d1uble description for road directions. After checking the Los Sauces gauge at Balsadero Pasa Gente \u00a0680 meters (optimal water level: 1.0-1.4 m), drive upstream to the end of the road, cross the new bridge, and begin your trek up to the Las Tragedias confluence. After your arrival at the Las Tragedias, consider going another 6 km upstream to the confluence with the R\u00edo Salitre (1215 m). Although we did not run this section because of exhaustion and lack of extra food, with a gradient of 31 mpk, it has the potential for more great class V boating.\nThis \u00a04.5 KM class5, 5+ stretch of whitewater is best run with flows of 600-800 CFS in the spring months and has average gradient of \u00a030 MPK or 150 FPM\nYear 2009 update: A road now climbs much of Los Sauces making logistics of reaching the put-in much easier.\nCategories:  chile  ,  class 5  ,  Region VI         Comments"}, {"slug": "estero-lechoso", "name": "Estero Lechoso", "route": "https://riversofchile.pages.dev/estero-lechoso/", "status": "Photo needed", "location": "Slot canyon above Puente Lechoso, Puerto Ingeniero Ib\u00e1\u00f1ez", "source": "", "credit": "", "license": "", "drainage": "Lago General Carrera northern shore, Puerto Ingeniero Ib\u00e1\u00f1ez, Region XI", "guideText": "Estero Lechoso     Class 5    \u00b7 Region XI    \u00b7 Robby Dastin    \u00b7  2009-10-23         Class  5     Region  Region XI     Country  Chile\nEstero Lechoso is an intense, class V+ committing run of great beauty. Directly below the put-in lies a majestic, runnable slot canyon with a navigable cataract at the bottom. The river then meanders for a couple of hundred meters until the walls constrict again. At this point, the gradient increases dramatically as the Lechoso topples through a 3 m-high, 2 m-wide slot into a corridor.\nNegotiating the bottom section requires forethought, creativity, and agile maneuvering. Be on the lookout, giving yourself plenty of time and space to inspect or retreat, if necessary. Constant \u201cheads up\u201d kayaking is mandatory due its major league gradient, extreme tightness, and deadly obstacles. Fallen rocks, horrible undercuts, and wall-to-wall cataracts force you to climb the walls or thrash through nasty thorns during your portages. You will be in constant view of Chile\u2019s emerald jewel, Lago General Carrera, shimmering in the distance as you tumble southward.\nOn our first descent in December 1997, Gordon Banks and John Foss climbed out shortly after the slot canyon due to the lack of water, while I doggedly continued on solo. Cautious, I portaged five more times during my bump and grind descent on maybe 3 cms of water. Around 7 cms would be optimal.\nFrom Puerto Iba\u00f1ez, 164 km south of Coihaique, drive north on the switchbacks heading out of town. Continue a few more kilometers upstream, then look for a convenient place to climb into the canyon. Elevation at put-in is 400 meters. To find the take-out, drive back into Puerto Iba\u00f1ez past the Carabinero station. Cross Puente Lechoso, then obtain permission to enter the  estancia . Continue upstream on river left. At a T intersection, turn left and follow the base of the escarpment to the mouth of the canyon elevation 260 meters.\nExpect 5 portages on this 2.5 km stretch and a flow of 150-250 CFS in the spring months. Average gradient is 300 FPM or 60 mpk\nTopo map titles are  Chile Chico  \u2022  Puerto Ingeniero Iba\u00f1ez\nCategories:  chile  ,  class 5  ,  Region XI         Comments"}, {"slug": "estero-del-bosque", "name": "Estero del Bosque", "route": "https://riversofchile.pages.dev/estero-del-bosque/", "status": "Photo needed", "location": "Bosque\u2019s seven-metre falls or the runout at Puente Ib\u00e1\u00f1ez, Villa Cerro Castillo", "source": "", "credit": "", "license": "", "drainage": "Ib\u00e1\u00f1ez drainage near Villa Cerro Castillo, Region XI", "guideText": "Estero del Bosque     Class 5    \u00b7 Region XI    \u00b7 John Foss    \u00b7  2009-10-22         Class  5     Region  Region XI     Country  Chile             This short 6 km, class V trip makes for an interesting combination of tight, technical boating on the Bosque averaging 53 mpk or 280 FPM @ 300 CFS, culminating with a high volume flush thru the R\u00edo Iba\u00f1ez narrows. The Bosque\u2019s clear water contrasts sharply with the brown, silty water of the Iba\u00f1ez.\nStart your run with a boof off the left side of a 7 m-high waterfall at the put-in. Continuous rapids follow in the small canyon downsteam. After the canyon opens up, the creek tumbles over a steep slope down to the confluence with the Iba\u00f1ez just above the narrows. Roughly 280 cubic meters per second (10,000 CFS) rush through this tight 200 m-long mini-canyon, which is easily scouted from Puente Iba\u00f1ez. On our run, we flushed through the narrow defile with unintended bow and stern squirts. Shortly downstream, I got backendered in a hole below the bridge, much to the delight of locals who gathered to watch the first kayaker they had ever seen get pummeled.\nFrom Villa Cerro Castillo, 100 km south of Coihaique, drive north out of town a few hundred meters. Turn left and cross a unnamed bridge where you will find a camping area next to the Bosque. Hike up river right approximately 1.5 km and put in just above the 7 m-high waterfall at elevation 500 meters. To find the take-out, cross Puente Iba\u00f1ez, turn left towards Las Manos, a prehistoric pictograph site, and take out below a good surfing wave at 340 meters elevation.\nCategories:  chile  ,  class 5  ,  Region XI         Comments"}, {"slug": "quebrada-el-toro", "name": "Quebrada El Toro", "route": "https://riversofchile.pages.dev/quebrada-el-toro/", "status": "Photo needed", "location": "El Vulcanizador double drop, Quebrada El Toro in the Melado drainage", "source": "", "credit": "", "license": "", "drainage": "Melado drainage, Region VII (Maule)", "guideText": "Quebrada El Toro     Class 5    \u00b7 Region VII    \u00b7 Kurt Casey    \u00b7  2009-10-24         Class  5     Region  Region VII     Country  Chile             During our failed attempt to explore the headwaters of the R\u00edo Melado in December 1997 (a wicked high El ni\u00f1o year) , John Foss, Josh Lowry, Robby Dastin, and I came upon this little creek. Quebrada El Toro is a beauty, one of a dozen of such torrents tumbling out of the southcentral Andes. It drains the northeast flank of Cerro El Toro (3081 m), a glaciated peak situated west of the main cordillera that also supplies the juice for two other great whitewater rivers: the Ancoa and Achibueno.\nEl Toro\u2019s continuous, steep gradient requires precise boat placement. The higher you ascend, the steeper the gradient. A highlight of the run is an intimidating double drop we named El Vulcanizador, located 500 m upstream from the take out.\nTo reach the put-in follow same directions as for the Melado which are from Talca, 259 km south of Santiago, drive east through San Clemente to Embalse Colb\u00fan. After the pavement turns to gravel, continue upstream along the Maule, crossing Puente Claro en route. Follow the Camino Internacional signs. Just after crossing the Maule, turn west at the Y junction. Stay on the main track\u2014veer to the right if in doubt\u2014until you reach the R\u00edo Melado. Drive upstream to Puente Curillinque, then continue on the river left side of the Melado along the Canal de Linares. Keep your eyes peeled for El Toro cascading under the concrete aqueduct. Take out here (800 m elevation) or downstream on the Melado at Puente Curillinque.\nTo reach the put-in, climb up on top of the concete embankment where you\u2019ll find easy hiking for a few hundred meters in a dry irrigation canal. When the canal disintegrates, climb high up the river right side of the canyon. After a couple of hours you will reach a valley, where the gradient tapers off dramatically. Put in elevation is 1075 meters. We didn\u2019t reach this point only for a lack of time and better planning.\nThis 5 km long class V\u2022V+(p?) has average gradient of 55 mpk or almost 300 FPM.  You need 200 to 300 CFS to run the creek which in a normal water year is only likely during PEAK spring runoff which is usually late October.\nTopo map of the area 1:50,000 scale is titled Melado\nCategories:  chile  ,  class 5  ,  Region VII         1 comment      Dennis & Cheri Alden ( Old Deadheads )  2010-06-20   Hey Kurt, Thought Id drop a line to say hi. Its been a long time since the 83/84 shows\u2026..\nI recall writing you once and you said something about a new wife from Chile, so I think Im writing to the correct person. I hope things are Ok with you. With us, things have slowed down lots.\nIm still doing music and now a old movie collector. Cheri does quilts and is doing fine as well.\nTake care and write back to say hey\u2026\u2026\nPeace\nDennis & Cheri"}, {"slug": "rio-aviles", "name": "R\u00edo Avil\u00e9s", "route": "https://riversofchile.pages.dev/rio-aviles/", "status": "Photo needed", "location": "Canyon above Puente Avil\u00e9s near Fachinal on Lago General Carrera; exclude the Valle Chacabuco namesake", "source": "", "credit": "", "license": "", "drainage": "Fachinal / Lago General Carrera south shore, Region XI", "guideText": "Rio Aviles     Class 5    \u00b7 Region XI    \u00b7 John Foss    \u00b7  2009-10-22         Class  5     Region  Region XI     Country  Chile             The R\u00edo Avil\u00e9s is my favorite of the many streams that empty into Lago General Carrera. First explored by Arnd Schaeftlein, Bernd Sommer, Josh Lowry, Dave Kashinski, Oliver Grau, and Manuel Arnu in January 1996, this committing trip requires a 2-3 hour scout from both canyon rims to confirm that its slot canyon is free of logs or new rockfall. Coihue trees clinging to walls of the canyon could fall at any time creating a death trap.\nThree significant rapids below the put-in lead up to the narrowest part of the gorge. Turbulent, flat water moves swiftly though these dark shadows before reaching an expanding sky. An unrunnable set of cataracts looms shortly downstream. At flows greater than 28 cms, the one boat eddy on the right could be tough to catch. Portage up and over a talus slope of house-sized boulders. Below the cataracts, classic pool-drop rapids will fill the rest of your afternoon. Beware of a few river wide holes that will ruin your day if you blindly blunder into them.\nWith the grandeur of its dark, towering walls, narrow slot canyon, challenging whitewater, and snowy views of Cerro El Ventisquero (2110 m), it is easy to imagine this river protected in a wild and scenic river program. Currently, only its headwaters are protected in Reserva Nacional Lago General Carrera.\nFrom Puerto Iba\u00f1ez, 164 km south of Coihaique, take the ferry across Lago General Carrera (or do the wickedly long drive around the southern shore of the lake). After disembarking in Chile Chico, drive west along the lake approximately 20 km to Puerto Fachinal. Continue west a few more km to the take-out at Puente Avil\u00e9s elevation225 meters. Hike upstream on river left for two hours on a well-worn cattle trail to reach the top of the slot canyon elevation 350 meters.\nThe  5 km hike provides 4.5 km of  class V- boating with 3-4 portages. Best run in summer months with flows of 600-800 CFS with average gradient of  28 mpk or 150 FPM.\nTopo map is titled Chile Chico and other nearby rivers include Baker,  Cajon, Rio Claro (Iba\u00f1ez ), Cochrane, El Ca\u00f1al, Estero del Bosque, Estero Lechoso, R\u00edo Jeinemeni, Los Maitenes\nCategories:  chile  ,  class 5  ,  Region XI         Comments"}, {"slug": "rio-blanco-de-maule", "name": "R\u00edo Blanco (de Maule)", "route": "https://riversofchile.pages.dev/rio-blanco-de-maule/", "status": "Photo needed", "location": "Granite gorges downstream of the Blanco\u2013Blancillo fork near Volc\u00e1n Descabezado Grande", "source": "", "credit": "", "license": "", "drainage": "Maule drainage near Volc\u00e1n Descabezado Grande, Region VII", "guideText": "Rio Blanco (de Maule)     Class 5     \u00b7 Kurt Casey    \u00b7  2007-04-14         Class  5      Country  Chile             This rare wilderness run is a tributary of the Maule and located in the heart of Central Chile. It is surrounded by many well known runs yet to my knowledge has only been run once. The river flows of the southern flank of Volcan Descabezado Grande whose elevation of 3830 meters makes it a dominant peak in the region. Another very famous Rio Claro flows off the west side of this same peak and contains the \u201cnot be missed\u201d classic sections of the Siete tazas and veinte-dos saltos (7 teacups and 22 falls). Volcan Descabezado means \u201cheadless volcano\u201d as in a previous eruption the complete top of the mountain was blown to smithereens. I got on this run on October 31, 2000 with Josh Lowry and Rafa Parot in full spring flow.\nGetting a chance to run this river involves some work. The first thing is to arrive at the take-out which is the Puente Claro in the small town of Amerillo located is in the Maule valley. To get there from the Pan American highway leave Talca (259 KM south of Santiago) and go east thru San Clemente on the paved road to Embalse Colb\u00c3\u00ban. When you reach the wooden Puente Claro you have found the take out. (Locals call it Puente Viento) To figure out put-in logistics return to the restaurant on the west side and ask where you can find Alejandro Via Lobo or Pacho Quintano (the second is known locally as Juan). These guys have horses and live in an A frame house approx. 2 km above the restaurant. We agreed to pay 20,000 pesos for 2 horses for the day. One horse carried all 3 kayaks and the other was for Juan to ride fresh on his return. We started at 8 AM the following day and walked behind the horses. The trail was good but steep in some places with many creek crossings. Approximately 20 KM upriver we came to the only house one sees on the whole trail. It is at a point very close to the base of Volcano Descabezado where the river splits into the Blanco and Blancillo. The elevation is 3200\u2032 and the flow was approximately 600 CFS of cold gray water. The river is very continuous in nature with class 4-5 drops. The descent took 3-3/4 hours with a few scouts and one portage. The best rapids were found in granite walled mini gorges.\nWe were cold at the end but excited to have finished another great Chilean first descent.\nNote: Just below the bridge is the remains of a broken weir which appeared to have terminal hole. Make sure you exit just upstream of the bridge as drifting into it could prove fatal.\nNote 2 Other good runs in the area are the Ancoa, Maule, Achibueno, Melado. Topografic map for area on 1:50,000 scale is title Talca.\nKurt Casey\nCategories:  chile  ,  class 5         Comments"}, {"slug": "rio-blanco-cerro-castillo", "name": "R\u00edo Blanco (Cerro Castillo)", "route": "https://riversofchile.pages.dev/rio-blanco-cerro-castillo/", "status": "Photo needed", "location": "Blanco Chico\u2013Los Mallines confluence to Puente El Blanco west of El Blanco", "source": "", "credit": "", "license": "", "drainage": "Simpson / Ays\u00e9n drainage near El Blanco & Villa Cerro Castillo, Region XI", "guideText": "R\u00edo Blanco (Cerro Castillo)     Class 4    \u00b7 Region XI    \u00b7 John Foss    \u00b7  2009-10-25         Class  4     Region  Region XI     Country  Chile             The R\u00edo Blanco cuts through canyons of geology run amok in the northeastern sector of Reserva Nacional Cerro Castillo. The most prominent peak in the park, Cerro Castillo (2675 m), was so named because its craggy ridges and basalt turrets resemble a medieval castle. For the geology enthusiast, the river corridor offers a cornucopia of beautiful, short canyons consisting of polished salt-and-pepper granite, dark columnar basalt, pearly limestone, and russet-stained shales, mudstones and sandstones.\nUpon entry into the first canyon, we portaged a undercut 5 m-high entry waterfall. At high flows, do not paddle blindly into this limestone gorge prior to scouting. Climb up and over a steep hill on the right for a look. At low flows it is possible to catch an eddy just above the lip of the waterfall. In the next canyon, a magnificent waterfall cascades over vertical granite into the river from the left. Below here the river flows through numerous other short class III-IV gorges of alternating sedimentary rocks and granite. Interspersed between the canyons are nondescript, class III boulder garden rapids.\nRun the Blanco at high water in November for some potentially great whitewater action.\u00a0 Clay Wright, Josh Lowry, and I had a scratchy but runnable flow of 500 cfs at the take-out on our mid-December 1994 first descent. The whitewater would be much more exciting at higher flows, especially where tilted ramps of limestone and granite form wild, continuous, slidin\u2019 slabs. The lengthy shuttle and windy, flatwater finale make for a long day, so get an early start. A number of great campsites provide the opportunity to linger overnight in one of the canyons.\nFrom the frontier town of El Blanco, approximately 30 km south of Coihaique, continue south following the signs to Cochrane. Along the way, Cerro Castillo comes into view to the north. Excellent camping abounds in the  Nothofagus  forest adjacent to Laguna Chiguay. Put in where the road makes an abrupt turn to the south at the confluence of Estero Chico Blanco and Estero Los Mallines elevation 770 meters. If Estero Blanco Chico is high enough, put in 4 km upstream along the road below the lethal culverts. Take out 26 km downstream at Puente El Blanco, 500 m west of El Blanco at elevation 425 meters..\nThis 26 km class IV run is best done in spring months with flows in 500-800 CFS range. Average gradient is 13 mpk or 70 FPM. There is usually one portage.\nSome other nearby rivers include Pollux, Simpson, and Iba\u00f1ez,\nTopo map titled  Balmaceda\nCategories:  chile  ,  class 4  ,  Region XI         Comments"}, {"slug": "rio-cajon", "name": "R\u00edo Caj\u00f3n", "route": "https://riversofchile.pages.dev/rio-cajon/", "status": "Photo needed", "location": "Canyon above the Carretera Austral take-out west of Villa Cerro Castillo", "source": "", "credit": "", "license": "", "drainage": "Ib\u00e1\u00f1ez basin along Carretera Austral near Villa Cerro Castillo, Region XI", "guideText": "R\u00edo Caj\u00f3n     Class 5    \u00b7 Region XI    \u00b7 Josh Lowry    \u00b7  2009-10-25         Class  5     Region  Region XI     Country  Chile             Volcanic ash and cinders blanket the R\u00edo Caj\u00f3n basin, which lies downwind from Volc\u00e1n Hudson (1369 m). After laying dormant for twenty years, Hudson erupted in August 1991 wreaking considerable property damage and environmental change in Chile Chico and western Argentina. Meter-thick ash deposits buried a 25 km section of the Carretera Austral.\nSpend the time, roughly six hours, to thoroughly scout the entire run before committing to a descent. The ash fall and resultant carnage in the forest have knocked many trees into the river. They add considerably to the already high level of danger on this run.\nAt the put-in, the Caj\u00f3n cuts a braided channel below glacial-covered peaks. After a few kilometers, the river enters a narrow 30 m-deep class II basalt canyon, which resembles a half-pipe draped with hanging vegetation. When the geology changes to granitic basement rock, look for a sawmill on the left that marks the beginning of the tough drops. Less skilled boaters should take out here. Downstream, you must negotiate several log strainers, sieves, and class IV rapids en route to a portage around a big log jam. Countless trees have piled up in this narrow cleft to form a massive 6 m-high obstruction. Do not miss the last chance micro-eddy just above this death trap where the swift current piles into the trees. In January 1997, a German team lost a boat in the big log jam after someone swam upstream. Apparently, they recovered it after a few hours of probing.\nA 100 m-deep, 3 m-wide, unscoutable slot canyon lies not far downstream. Drag your boat up to the rim, hike downstream through the trees on the pumice, and put in immediately below the end of the slot canyon where you can paddle back upstream through this dark, narrow chasm.\nBelow here you will encounter a vertical-walled canyon with wall-to-wall class V rapids, many blind turns through large boulders, and extremely difficult scouting at river level. Do not attempt this section unless you are up for the challenge.\nFrom Villa Cerro Castillo, 100 km south of Coihaique, drive west 20 km on the Carretera Austral heading up the broad Iba\u00f1ez valley until the road leaves the main river and follows the Caj\u00f3n. Look for a decent take-out shortly thereafter 375 meters elevation. Scout the lower canyon with binoculars on your way upstream.  Put in at an old corral approximately 11 km upstream at 540 m elevation\nThis class V+ stretch is 11 km long with average gradient of 15 mpk or 80 FPM and has flow of 600 CFS in spring and summer. Expect 5-6 hours to complete the run and have 3-4 portages.\nTopo maps are  titled Chile Chico  \u2022 Cerro Sin Nombre, Cerro Hudson\nCategories:  chile  ,  class 5  ,  Region XI         1 comment      michele m. balliet (aka Mika)  2012-09-10   Dearest Joshua\u2026I found you this year (2012) when typing in your name/kayaking\u2026i now find that you are the \u201cwhitewater legend!!!!!\u2026water remains our connection /love the glue\u2026yours, originally from niagara falls, travelling on together to short mtn\u2026.thinking of you, in the starlight and beyond\u2026Love, Mika (new orleans-el topo to the vast universe of discovery)"}, {"slug": "rio-clarillo-tinguiririca", "name": "R\u00edo Clarillo (Tinguiririca)", "route": "https://riversofchile.pages.dev/rio-clarillo-tinguiririca/", "status": "Photo needed", "location": "Clarillo tributary upstream of the Tinguiririca confluence, near San Fernando", "source": "", "credit": "", "license": "", "drainage": "Tinguiririca basin near San Fernando, Region VI", "guideText": "Rio Clarillo (Tinguiririca)     Class 3    \u00b7 Region VI    \u00b7 Kurt Casey    \u00b7  2009-10-24         Class  3     Region  Region VI     Country  Chile             This description was written by Greg Moore\nThe Clarillo\u2019s clear water, fun class III pool-drop rapids, and lack of flat water make for an enjoyable run. This small drainage only has boatable flows in the spring when the desert is in bloom. For the ambitious boat hiker, numerous other clear water tributaries of the Tinguirririca beckon upstream.\nFrom San Fernando, 132 km south of Santiago, drive east approximately 30 km up the Tinguiririca drainage to the confluence with the Clarillo. Park your vehicle (elevation 665 meters) and try to rent mules from the locals who live near the Rio Tinguiririca confluence for the 4 km hike upstream.. Put in elevation is 730 meters.\nIdeal flows are 600 to 800 CFS and best found in Spring and summer months. Average gradient is 16 mpk or 85 FPM\nTopo map titled R\u00edo Clarillo\nCategories:  chile  ,  class 3  ,  Region VI         Comments"}, {"slug": "rio-claro-ibanez", "name": "R\u00edo Claro (Ib\u00e1\u00f1ez)", "route": "https://riversofchile.pages.dev/rio-claro-ibanez/", "status": "Photo needed", "location": "Reach between the two Puente Claro crossings near Puerto Ib\u00e1\u00f1ez", "source": "", "credit": "", "license": "", "drainage": "Northern Lago General Carrera basin near Puerto Ib\u00e1\u00f1ez, Region XI", "guideText": "Rio Claro (Iba\u00f1ez)     Class 4    \u00b7 Region XI    \u00b7 John Foss    \u00b7  2009-10-22         Class  4     Region  Region XI     Country  Chile\nThis beautiful creek flows between two unrunnable canyons. Easily scouted from the road, the Claro starts out class IV in difficulty, eases up a bit, then returns to class IV. After turning away from the road, the river drops through a unrunnable, convoluted slot canyon. The water volume doubles by late afternoon due to daily snowmelt flucuations.\nFrom Puerto Iba\u00f1ez, 164 km south of Coihaique, drive up the road west a few kilometers towards Levic\u00e1n and Salto Iba\u00f1ez, a mind-boggling cascade that may be run some day in a Superyak\u00ae designed by Jonathan Katz. You will need all of its 21st century features\u2014pliable, bioplasmic hull resin, leakproof AlGore-Tex liner, Rapidmaster interactive scouting software, ARM (Automatic Roll Machine) technology, and a Precognition\u2122 onboard computer with patented \u201cArtificial Huevos\u201d\u2014to make it down this awesome tumult safely.\nContinue past Salto Iba\u00f1ez about 500 m to the lower of two Puente Claro\u2019s. Drive up the hill, veer to the right and continue up the drainage. Follow the river upstream to the other Puente Claro, a recently constructed steel bridge. Walk upstream from the bridge to the bottom of the class VI narrows elevation 410 meters. Take out 4 km downstream at the point where the road leaves the river elevation 300 meters. Average gradient is 27 mpk or 144 FPM with volume of 600 CFS\nCategories:  chile  ,  class 4  ,  Region XI         Comments"}, {"slug": "rio-curaco", "name": "R\u00edo Curaco", "route": "https://riversofchile.pages.dev/rio-curaco/", "status": "Photo needed", "location": "Outlet of Lago Colico downstream from Puente Fisquen-Coyam toward the Allip\u00e9n", "source": "", "credit": "", "license": "", "drainage": "Lago Colico / Allip\u00e9n drainage, Region IX (Araucan\u00eda)", "guideText": "Rio Curaco     Class 2-3    \u00b7 Region IX    \u00b7 Kurt Casey    \u00b7  2010-12-12         Class  2-3     Region  Region IX     Country  Chile             Draining Lago Colico in Chile\u2019s 9th region is a continuous, friendly class 2-3 whitewater river best run in winter or early summer only when lake is full at peak snowmelt. Since the river is lake fed its volume changes very little in summer even after large rainfall. The river is very clear and not so cold. Only dangers are trees on side of river and an occasional strainer. Current is very continuous but no big drops. It is suitable for kayaks, duckies, rafts, shredders, etc.\nLago Colico gets it juice from the Rio Trafampulli (see description on this site) which flows off the south flank of Nevados de Sollipulli and several smaller rivers such as the Namoncahue which come off the Cerros de Quelhue. The river can be run without a topo map but for orientation purposes the 1:50,000 topo is titled Lago Huilipilun 3900-7200 (Lattitude/Longitude).\nThe river is two hours from Pucon and is best approached from Villarrica on the new paved portion of the Interlagos road to Pedregoso (12KM). From here one turns right and follows interlagos gravel road approximately 40 KM to the north. Follow signs to Cunco and make a right (still ruta interlagos) and go 1 KM to bridge called Puente Pitrunco # 2 at elevation 300 meters. On the north side of the bridge is a campground called Fisquen-Coyam which we used as a put-in. This point is 2 KM below the exit of the lake. If one continues north on same road it is about 17 km until one hits pavement then another 9 km into Cunco (if coming from North come in from Cunco)\nTo reach the takeout go 1 KM south from the bridge and turn right (west). One takeout point is approximately 7-8 km. There is a small dirt road going to the river soon after the river first becomes visible from the road the serves a cable crossing over the river (elevation 235 meters). Another option is to continue downstream another 6 km to confluence with Allipen river (elevation 180 meters).\nExpect the upper stretch to take 1-1/2 hours and an additional hour for the lower. A good flow for running the river is 25-50 cubic meters per second or 750 to 1500 CFS. Average gradient is 8.5 m/km or 45 FPM\nCategories:  chile  ,  class 2  ,  class 3  ,  Region IX         Comments"}, {"slug": "rio-el-canal", "name": "R\u00edo El Ca\u00f1al", "route": "https://riversofchile.pages.dev/rio-el-canal/", "status": "Photo needed", "location": "Canyon upstream of Puente Ca\u00f1al south of Puerto R\u00edo Tranquilo", "source": "", "credit": "", "license": "", "drainage": "Lago General Carrera western shore south of Puerto R\u00edo Tranquilo, Region XI", "guideText": "R\u00edo El Ca\u00f1al     Class 4-5    \u00b7 Region XI    \u00b7 John Foss    \u00b7  2009-10-22         Class  4-5     Region  Region XI     Country  Chile\nWe were dead tired after many days of nonstop scouting and boating when we crossed Puente Ca\u00f1al. Draining the glittering heights of Cordon Contreras (2602 m), the R\u00edo El Ca\u00f1al flows out of the westernmost edge of Campo de Hielo Norte. Even though the sight of this milky green, glacial creek tumbling out of the narrow defile looked mighty tempting, we could do no more than stand on the bridge and gaze longingly upriver before finding a more horizontal position out of the brush. Arnd Schaeftlein managed to find the energy to growl, \u201cwe have to check it out, it\u2019s our duty,\u201d and took off up the hill. A siesta later, he returned with tales of a narrow canyon and turbulent whitewater.\nThe next morning we lazily hoisted our boats onto our backs and walked up the steep hill on river right. Scouting from the rim for the next 2 km, we came to a small drainage, lowered our kayaks with ropes, and scrambled down to the river.. We paddled downstream, playing in the class IV rapids while boofing over, ducking under, or walking around some logs. The occasional class V drop provided our adrenaline fix. Rounding the last corner, we caught sight of a couple on the bridge who applauded as we floated underneath.\nFrom Puerto Murta, 195 km south of Coihaique, drive south on the Carretera Austral along Bah\u00eda Murta passing through Puerto Tranquilo en route. Drive over the El Le\u00f3n, and continue to the bridge spanning the R\u00edo El Ca\u00f1al. To find the put-in, hike upstream two hours on top of the rim on river right trying to avoid nasty stickers along the way. When you arrive at a drainage with a slight trickle of flowing water, lower your boat with a rope, and scramble down to the river. Elevation 310 meters.\nThe 2 km long class IV+\u2022V- has average gradient of  35 mpk or 185 FPM and best run in spring or mid summer with flows of around 700 CFS.\nTopo maps titled Chile Chico  \u2022 Puerto Guadal\nCategories:  chile  ,  class 4  ,  class 5  ,  Region XI         Comments"}, {"slug": "rio-llanquen", "name": "R\u00edo Llanqu\u00e9n", "route": "https://riversofchile.pages.dev/rio-llanquen/", "status": "Photo needed", "location": "Puente Llanqu\u00e9n to the upper Biob\u00edo confluence near Lonquimay", "source": "", "credit": "", "license": "", "drainage": "Upper Biob\u00edo drainage near Lonquimay, Region IX", "guideText": "R\u00edo Llanqu\u00e9n     Class 4-5    \u00b7 Region VIII    \u00b7 John Foss    \u00b7  2009-10-22         Class  4-5     Region  Region VIII     Country  Chile             While paddling down the still free flowing stretch of the Upper B\u00edo-B\u00edo, the magnificent view of Volc\u00e1n Callaqui (3050 m) first comes into view at the confluence with the R\u00edo Llanqu\u00e9n. This little drainage offers a fun, short, steep creek run. . The tight moves in the narrow streambed require precise boat placement to avoid pinning.\nTo paddle this creek, you can run the B\u00edo-B\u00edo at high water and bivouac at the confluence with the Llanqu\u00e9n elevation 725 meters. The lake formed by the Ralco dam normally reaches the Llanqu\u00e9n confluence. A new road goes up on river left making logistics easy if you have a vehicle.. Continue upstream past the first bridge. When the trail ends, ferry across the Llanquen to gain access to the river right side. Continue until you reach Puente Llanquen elevation 725 meters.\nThe Llanqu\u00e9n is accessible by vehicle from Lonquimay if you choose to drive down the B\u00edo-B\u00edo. Drive 28 km downstream from the normal B\u00edo-B\u00edo put-in at Balsadero Caracoles to the Llanqu\u00e9n, crossing Puente Paz en route.\nThis Class IV+\u2022V- stretch of river is 3 km long with average gradient of 38 mpk or 200 FPM. Best run in the spring with flows of 250 to 400 CFS.\nIt can be seen on topo map titled Lolco. A private gate closes the road from the west making the other nearby runs (also tributaries of the Bio-Bio) such as the Ralco, Lomin, Queupe and Chalquilvin a full days journey by car. You may see a road to Ralco on your map but unless you have acces to the key and a good 4 wheel drive vehicle you will not thru. Access to the Llanqu\u00e9n is normally achieved thru Curracautin then Lonquimay or via the road over Volcan Lonquimay and down the Lolco river making this an isolated run that few kayakers have the opportunity to enjoy.\nNearby rivers include the Lolco, Upper Bio bio, Cautin, Truful, Truful\nCategories:  chile  ,  class 4  ,  class 5  ,  Region VIII         Comments"}, {"slug": "rio-los-maitenes", "name": "R\u00edo Los Maitenes", "route": "https://riversofchile.pages.dev/rio-los-maitenes/", "status": "Photo needed", "location": "Slot canyon above Puente R\u00edo Los Maitenes near Lago General Carrera", "source": "", "credit": "", "license": "", "drainage": "Lago General Carrera basin, Region XI", "guideText": "R\u00edo Los Maitenes     Class 5    \u00b7 Region XI    \u00b7 John Foss    \u00b7  2009-10-22         Class  5     Region  Region XI     Country  Chile             The R\u00edo Los Maitenes is only recommended for that paddler who loves the commitment of a slot canyon, is willing to climb on crumbly rock, and thrash through thick, inpenetrable thorn bushes. At medium-to-high flows, you will have to endure these hazards during a mandatory portage that requires you to climb out of the canyon, and then haul your boat up with ropes. To resume your journey, you must cling to the same obnoxious shrubs that impeded your progress on the way up the crumbly, metamorphosed, canyon walls.\nSound sketchy? Well, it is. The upper portion of the canyon consists of silver-flecked schistose walls that enclose class III rapids. Shortly below the confluence of the R\u00edo Las Horquetas, the canyon constricts considerably and changes to a ochre-russet stained metamorphic rock. At this point, a log clogs the entire channel, creating a deathtrap. At low flows, you can squeeze under this log. Portage left out of the canyon using two 20 m ropes. Once on top of the rim, you\u2019ll have to search for a route back to the river, paying close attention to the topography.\nThe crux of the run, Josh\u2019s Jump, features a tight 2 m-high waterfall that explodes into a turbulent, corkscrew-shaped hydraulic pulsating off an overhung wall. In the landing zone, a short, circular pool leads into a 1.5 m-wide slot. It is a scary move that Josh Lowry, Clay Wright, and I did not see even after scouting for six hours from both rims prior to our first descent in December 1994. From a 6 m-high perch above the water on the right wall, you can see the hydraulic, but not the slot below. The climb out on the right intimidates owing to the rotten rock. If you bail out here, you have essentially abandoned the rest of the canyon, because you can\u2019t climb back in anywhere below.\nA tight, boulder-strewn drop marks the entrance to the grand finale. It is impossible to peer into its shadowy depths downstream without a thorough scout of the gorge from both sides of the river prior to your trip. Park your car at the take-out bridge, and hike 2 km upstream on river right along the rim. To see if the passage is clear, you must climb down to an ibis perch overlooking the slot. I used a log jammed into the canyon walls 4 m above the river as a marker. While scouting on the river left side of the canyon, Josh and I belayed each other by the ankles while hanging over the rim to see into the depths below! Potential new rockfall and the ever-present threat of log jams from the Nothofagus  trees that drape the inner canyon walls invite caution.\nPanoramic 360\u00b0 vistas surround you while walking along the canyon rims. Superb salt-and pepper-granite, carved into monolithic spires by grinding rivers of ice, are a compelling sight. Undoubtedly one of the most picturesque ranges in Patagonia, these classic sin nombre spires soar skyward around Lago General Carrera. The motor tour along the south side of the lake is one of the finest in Chile. This watershed deserves wild and scenic river protection.\nFrom Lago Bertrand, drive east on CH 265 along the south shore of Lago General Carrera to Puerto Guadal, continuing on approximately 15 km to Puente R\u00edo Los Maitenes. Alternatively drive west from Chile Chico 60 km to the same bridge. Continue 4.3 km east of the bridge, then turn south on an obscure dirt road cutting through the shrubsteppe. Creep along upstream for 6 km until the road fizzles out into a well-worn trail. From this trailhead, walk 20 minutes down to the river. To elevation 350 meters. Take out shortly downstream from Puente R\u00edo Los Maitenes on a road that descends 500 m to a flat, grassy camping area adjacent to the river elevation 225 meters.\nTo scout on river left, drive ~1.5 km west to a road that accesses the rim. Walk to edge of the abyss from a nearby farm house.\nThis mostly class III to class V- run has one V+ rapid and at least one portage. It is 10 km in length and averages 12 mpk with 400-600 CFS flow. Best run in spring and early summer. Expect to take 5-6 hours\nTopo maps titled Chile Chico \u2022 San Jos\u00e9, Puerto S\u00e1nchez\nCategories:  chile  ,  class 5  ,  Region XI         Comments"}, {"slug": "rio-niblinto-de-malleco", "name": "R\u00edo Niblinto de Malleco", "route": "https://riversofchile.pages.dev/rio-niblinto-de-malleco/", "status": "Photo needed", "location": "Puente Centenario to Puente Niblinto, Reserva Nacional Malleco; the \u00d1uble namesake is a different river", "source": "", "credit": "", "license": "", "drainage": "Malleco / Collipulli drainage in Reserva Nacional Malleco, Region IX", "guideText": "Rio Niblinto de Malleco     Class 2-3    \u00b7 Region IX    \u00b7 Kurt Casey    \u00b7  2018-11-10         Class  2-3     Region  Region IX     Country  Chile             This class 2-3 tributary of the Malleco is best run after massive rainfall or in the high water winter months of July-August. It is a small volume river with crystal clear water flowing out of the Reserva Nacional Malleco in Chile\u2019s 9th region. Ideal flows are anything above 10 cubic meters per second (300 CFS) The hills surrounding the river have been heavily logged but the river corridor itself has native forest and verdant vegetation.\nTo reach the takeout leave Ruta 5 at Collipulli and follow paved road 9.7 KM through Curaco. Continue another 31.7 KM until end of pavement and turn right. Go 17.2 KM on gravel road to Puente Niblinto. This is takeout at 575 meters elevation. Cross bridge and turn right for another 7.1 KM and put-in at Puente Centenario which is at Park headquarters. Average gradient on this section is 15 m/km or 75 FPM.\nThere are some nice campsites along river. Topo map of area is title Laguna Malleco 051. Nearby hot springs at Termas Tolhuaca are worth a visit. Other rivers in the area are Malleco, Dillo, Renaico, Amargo, Cautin, Captren, and Blanco del Sur\nCategories:  chile  ,  class 3  ,  Region IX         1 comment      Anonymous  2019-11-12   Malleco River is a river in Malleco Province, La Araucania Region, southern Chile. It rises in the western slopes of the Andes, within the Tolhuaca National Park and near Tolhuaca Volcano. The river is a major tributary to the Vergara River, which is a tributary of the Biobio River. The Malleco Viaduct built in 1890 is the main landmark of the river."}, {"slug": "rio-pangue", "name": "R\u00edo Pangue", "route": "https://riversofchile.pages.dev/rio-pangue/", "status": "Photo needed", "location": "South flank of Callaqui, cataracts above the take-out bridge east of Ralco", "source": "", "credit": "", "license": "", "drainage": "Callaqui volcano / upper Biob\u00edo drainage near Ralco, Region VIII", "guideText": "Rio Pangue     Class 4-5    \u00b7 Region VIII    \u00b7 Kurt Casey    \u00b7  2010-12-16         Class  4-5     Region  Region VIII     Country  Chile             Most people think of the Bio Bio River drainage and envision the three large dams choking a once magnificent river. While true, smaller volume, free-flowing, whitewater opportunities are still abundant in the Bio Bio watershed. Once such gem is the Rio Pangue which has remarkably easy logistics.\nThis creek run flows of the Southern flank of Volcan Callaqui (3164 meters) and is easily reached from ruta 5 and the city of Los Angeles. Follow paved highway Q-61-R 42 km to Santa Barbara then continue east another 52 km to town or Ralco. From here it is 2.7 KM further east to the takeout bridge on Rio Pangue. Turn left and follow gravel road up to the put-in. 7.7 KM upstream you reach a serious set of cataracts which we chose not to run. Below this are several class 5 rapids followed by non stop class 4 to take out bridge. Carefully scout and/or portage the first two rapids as they feed into undercut walls.\nThe river is best run in maximum spring and early summer flows so September to end of November. Ideal flows are 10 to 25 cubic meters per second (300 to 750 CFS). The water is ice cold and crystal clear. On sunny days you look over your shoulder while boating and have great views of Callaqui Volcano. Due to non stop action the run can be completed in just over an hour.\nPut\u2013in elevation is 750 meters and takeout at bridge is 450 meters. Average gradient is 39 meters per kilometer or just under 200 FPM.\nIf you want to see river on 1:50,000 topo the map is called Bio Bio 042\nOther nearby rivers include  the Queuco, Lomin, Ralco, Chavalquin and Duqueco.\nCategories:  chile  ,  class 4  ,  class 5  ,  Region VIII         Comments"}, {"slug": "rio-resbalon", "name": "R\u00edo Resbal\u00f3n", "route": "https://riversofchile.pages.dev/rio-resbalon/", "status": "Photo needed", "location": "Canyon above Puente Resbal\u00f3n, Bah\u00eda Murta", "source": "", "credit": "", "license": "", "drainage": "Lago General Carrera northwest bay (Bah\u00eda Murta), Region XI", "guideText": "Rio Resbal\u00f3n     Class 5    \u00b7 Region XI    \u00b7 John Foss    \u00b7  2009-10-24         Class  5     Region  Region XI     Country  Chile             After tumbling through a foggy, verdant canyon upstream, the Resbal\u00f3n meanders into Bahia Murta, the northwest arm of Lago Bertrand. Because of its lush vegetation and sheer walls, bailouts are virtually impossible. More than a few inconveniently placed logs require caution. Even though the canyon is tight, there is sufficient room to scout and portage. If the riverbed looks scratchy at the bridge, the level is about right for the action upstream. Its pristine beauty and quality whitewater make the Resbal\u00f3n an excellent candidate for wild and scenic river protection.\nFrom Villa Cerro Castillo, 139 km south of Coihaique, drive 95 km southwest to Bahia Murta. The trailhead to hike up the south side of the river begins about a km from Puente Resbal\u00f3n towards Bahia Murta.  From the trailhead, walk for 4 hours on a high trail that eventually winds down to river level at elevation 350 meters. Take out at Puente Resbal\u00f3n 245 meters.\nThis 4 km, class V run is best done at spring/summer flows of 500 CFS. Expect one or more portages with average gradient of 26 mpk or 140 FPM.\nTopo map titled Bah\u00eda Murta, Tres Arroyos\nCategories:  chile  ,  class 5  ,  Region XI         Comments"}, {"slug": "rio-sollipulli", "name": "R\u00edo Sollipulli", "route": "https://riversofchile.pages.dev/rio-sollipulli/", "status": "Photo needed", "location": "Canyon above the wooden take-out bridge west of Reigolil, Maich\u00edn drainage", "source": "", "credit": "", "license": "", "drainage": "Volc\u00e1n Sollipulli / Maich\u00edn drainage near Reigolil & Curarrehue, Region IX", "guideText": "Rio Sollipulli       \u00b7 Region IX    \u00b7 Kurt Casey    \u00b7  2009-08-02          Region  Region IX     Country  Chile             Flowing off of the permanent snow fields of Sollipulli is an ice cold tributary of the upper Maichin. It is short, not very difficult but incredibly beautiful. I ran this with Zack \u201cDel Sapo\u201d Cowen in early December 2004\nI would not go out of way to run this river but given its simple logistics if you are in the area it is worth putting in.\nFrom Reigolil it is 5.3 km west to the wooden takeout bridge over the river. Here the elevation is 921 meters.\nTo reach the put in continue west 2.2 KM to small  tributary. Put in here at 961 meters and scrape your way past an Aruacaria tree to confluence with main branch. Here you enter a canyon and float thru crystal clear water to the takeout. GPS coordinates are 39 degree 4.035 minutes latitude and 71 degrees 30.91 minutes longitude.\nEasy shuttle to walk or run or bike. It is about 2-1/4 hours from Pucon and good to mix in with runs on Maichin. Follow international road from Pucon to Curarrehue then up past Reigolil.\nCategories:  chile  ,  pucon  ,  Region IX         Comments"}];
+
+    const picturedRivers = {"estero-coilaco": "Río Palguín", "estero-lechoso": "Río Plata", "estero-del-bosque": "Río Curacalco", "quebrada-el-toro": "Río Bullileo", "rio-aviles": "Río Pérez", "rio-blanco-de-maule": "Río Achibueno", "rio-clarillo-tinguiririca": "Río Longaví", "rio-claro-ibanez": "Río Cisnes, Piedra del Gato", "rio-curaco": "Río Pilmaiquén", "rio-enco": "Río Liucura", "rio-niblinto-de-malleco": "Río Amargo", "rio-pangue": "Río Queuco", "rio-resbalon": "Río Nevado", "rio-sollipulli": "Río Maichín", "rio-blanco-cerro-castillo": "Río Mosco", "rio-cajon": "Río Mayer", "rio-el-canal": "Río Cochamó", "rio-figueroa": "Río Corcovado", "rio-gonzalez": "Río Ñuble", "rio-llanquen": "Río Blanco del Sur", "rio-los-maitenes": "Río Llancalil"};
+    let uploadDB;
+    function getUploadDB() {
+      if (!uploadDB) uploadDB = new Promise((resolve,reject)=>{
+        const req=indexedDB.open('roc-photo-desk-uploads',1);
+        req.onupgradeneeded=()=>req.result.createObjectStore('photos',{keyPath:'id'}).createIndex('slug','slug');
+        req.onsuccess=()=>resolve(req.result);
+        req.onerror=()=>reject(req.error);
+      });
+      return uploadDB;
+    }
+    async function uploadedPhotos(slug) {
+      const db=await getUploadDB();
+      return new Promise((resolve,reject)=>{
+        const store=db.transaction('photos').objectStore('photos');
+        const req=slug?store.index('slug').getAll(slug):store.getAll();
+        req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+      });
+    }
+    let uploadURLs=[];
+    async function mountUploads(river) {
+      uploadURLs.forEach(url=>URL.revokeObjectURL(url));uploadURLs=[];
+      const input=document.querySelector('#reference-file'), list=document.querySelector('#upload-list'), panel=document.querySelector('#upload-panel');
+      async function add(files) {
+        if(!files.length)return;
+        try {
+          const db=await getUploadDB();
+          for(const file of files){
+            if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Choose JPEG, PNG or WebP.');
+            await new Promise((resolve,reject)=>{
+              const tx=db.transaction('photos','readwrite');
+              tx.objectStore('photos').add({slug:river.slug,id:crypto.randomUUID(),name:file.name,file});
+              tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);tx.onerror=()=>reject(tx.error);
+            });
+          }
+          if(activeSlug===river.slug)renderMain();
+          showToast('Reference saved in this browser.');
+        }catch(e){showToast(e.message||'Could not save this file in browser storage.');}
+      }
+      input.onchange=()=>{add(Array.from(input.files));input.value='';};
+      panel.ondragover=e=>e.preventDefault();
+      panel.ondrop=e=>{e.preventDefault();add(Array.from(e.dataTransfer.files));};
+      try {
+        for(const p of await uploadedPhotos(river.slug)){
+          if(!list.isConnected)return;
+          const url=URL.createObjectURL(p.file);uploadURLs.push(url);
+          const box=document.createElement('div'),img=document.createElement('img'),btn=document.createElement('button'),name=document.createElement('p');
+          img.src=url;img.alt=p.name;img.style='width:100%;aspect-ratio:1.65;object-fit:cover';img.onclick=()=>openLightbox(url);
+          name.textContent=p.name;btn.className='btn btn-secondary';btn.textContent=feedbackStore[river.slug]?.approvedCandidate===p.id?'Selected ✓':'Choose this upload';
+          btn.onclick=()=>selectCandidate(river.slug,p.id);box.append(img,name,btn);list.append(box);
+        }
+      } catch(e){showToast('Browser storage unavailable. Open the local Photo Desk for disk-backed uploads.');}
+    }
+    function asDataURL(blob) {
+      return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob);});
+    }
+
+    const STORAGE_KEY = 'roc_photo_desk_feedback_v1';
+    let feedbackStore = {};
+    try {
+      feedbackStore = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch(e) { feedbackStore = {}; }
+
+    function saveFeedback(slug, data) {
+      feedbackStore[slug] = Object.assign({}, feedbackStore[slug] || {}, data);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(feedbackStore));
+      updateStats();
+      renderSidebar();
+    }
+
+    let activeSlug = 'estero-coilaco';
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let cropMode = 'crop';
+
+    const riverListEl = document.getElementById('river-list');
+    const mainContentEl = document.getElementById('main-content');
+    const searchInput = document.getElementById('search-input');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalClose = document.getElementById('modal-close');
+    const toast = document.getElementById('toast-notification');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function updateStats() {
+      let approvedCount = 0;
+      let reviewedCount = 0;
+      RIVERS.forEach(r => {
+        const fb = feedbackStore[r.slug];
+        if (fb && (fb.verdict || fb.approvedCandidate || fb.notes)) {
+          reviewedCount++;
+          if (fb.verdict === 'approved' || fb.approvedCandidate) approvedCount++;
+        }
+      });
+      document.getElementById('stat-reviewed-count').textContent = reviewedCount;
+      document.getElementById('tab-approved-count').textContent = approvedCount;
+    }
+
+    function renderSidebar() {
+      riverListEl.innerHTML = '';
+      const filtered = RIVERS.filter(r => {
+        const matchSearch = r.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            r.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            r.drainage.toLowerCase().includes(searchQuery.toLowerCase());
+        if (!matchSearch) return false;
+
+        const fb = feedbackStore[r.slug] || {};
+        const isApproved = fb.verdict === 'approved' || !!fb.approvedCandidate;
+
+        if (activeFilter === 'permission') return r.status === 'Permission needed';
+        if (activeFilter === 'needed') return r.status === 'Photo needed';
+        if (activeFilter === 'approved') return isApproved;
+        return true;
+      });
+
+      filtered.forEach(r => {
+        const fb = feedbackStore[r.slug] || {};
+        const isApproved = fb.verdict === 'approved' || !!fb.approvedCandidate;
+        const li = document.createElement('li');
+        li.className = 'river-item' + (r.slug === activeSlug ? ' active' : '');
+
+        let badgeHtml = '';
+        if (isApproved) {
+          badgeHtml = '<span class="badge badge-approved">✓ Approved</span>';
+        } else if (r.candidates && r.candidates.length) {
+          badgeHtml = '<span class="badge badge-ready">Review Ready</span>';
+        } else if (r.status === 'Permission needed') {
+          badgeHtml = '<span class="badge badge-permission">Permission</span>';
+        } else {
+          badgeHtml = '<span class="badge badge-needed">Needed</span>';
+        }
+
+        li.innerHTML = `
+          <div class="river-item-header">
+            <span class="river-item-title">${r.name}</span>
+            ${badgeHtml}
+          </div>
+          <div class="river-item-meta">
+            <span>${r.drainage.split(',')[0]}</span>
+          </div>
+        `;
+        li.addEventListener('click', () => {
+          activeSlug = r.slug;
+          renderSidebar();
+          renderMain();
+        });
+        riverListEl.appendChild(li);
+      });
+    }
+
+    function renderMain() {
+      const river = RIVERS.find(r => r.slug === activeSlug);
+      if (!river) return;
+
+      const fb = feedbackStore[river.slug] || {};
+      const hasCandidates = river.candidates && river.candidates.length > 0;
+
+      let candidatesHtml = '';
+      if (hasCandidates) {
+        candidatesHtml = `
+          <div class="section-title">
+            <span>Candidate Illustrations (${river.candidates.length})</span>
+            <div class="view-controls">
+              <div class="toggle-group">
+                <button class="toggle-btn ${cropMode === 'crop' ? 'active' : ''}" id="toggle-ratio-crop">1.65:1 Listing Crop</button>
+                <button class="toggle-btn ${cropMode === 'full' ? 'active' : ''}" id="toggle-ratio-full">Full Frame (16:9)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="candidates-grid">
+            ${river.candidates.map(c => {
+              const isCandApproved = fb.approvedCandidate === c.id;
+              // Resolve image URL based on environment (file:// vs web server)
+              let imgSrc = cropMode === 'crop' ? c.cropImage : c.fullImage;
+              if (window.location.protocol === 'file:') {
+                imgSrc = cropMode === 'crop' ? c.absCropImage : c.absFullImage;
+              }
+              const ratioTag = cropMode === 'crop' ? '1.65:1 (1267×768)' : '16:9 (1376×768)';
+              return `
+                <div class="candidate-card ${isCandApproved ? 'is-approved' : ''}" data-candidate-id="${c.id}">
+                  <div class="candidate-image-frame" onclick="openLightbox('${imgSrc}')">
+                    <img src="${imgSrc}" alt="${c.title}">
+                    <span class="ratio-pill-overlay">${ratioTag}</span>
+                  </div>
+                  <div class="candidate-body">
+                    <div class="candidate-title-row">
+                      <h3 class="candidate-title">${c.title}</h3>
+                      ${isCandApproved ? '<span class="badge badge-approved">✓ Selected Choice</span>' : ''}
+                    </div>
+
+                    <div class="candidate-caption-box">
+                      "${c.caption}"
+                    </div>
+
+                    <div class="provenance-pills">
+                      <div class="provenance-row">
+                        <span class="provenance-label">From Guide:</span>
+                        <span class="provenance-val">${c.fromGuide}</span>
+                      </div>
+                      <div class="provenance-row">
+                        <span class="provenance-label">Inferred:</span>
+                        <span class="provenance-val">${c.inferred}</span>
+                      </div>
+                    </div>
+
+                    <div class="candidate-actions">
+                      <button class="btn ${isCandApproved ? 'btn-success active' : 'btn-secondary'}" onclick="selectCandidate('${river.slug}', '${c.id}')">
+                        ${isCandApproved ? '✓ Selected' : 'Approve This Choice'}
+                      </button>
+                      <button class="btn btn-secondary" onclick="openLightbox('${imgSrc}')">🔍 Inspect Zoom</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        candidatesHtml = `
+          <div class="section-title">
+            <span>Illustration Status: Queued for Batch Generation</span>
+          </div>
+
+          <div class="pending-placeholder-card">
+            <div class="pending-icon">🎨</div>
+            <div class="pending-title">Interim Illustration Pending</div>
+            <div class="pending-desc">
+              Style approved from Estero Coilaco. This reach will be illustrated using the authentic hydrology, geology, and vegetation described in the guide below.
+            </div>
+            <div class="stat-pill">
+              <span>Target reach: <strong>${river.location}</strong></span>
+            </div>
+          </div>
+        `;
+      }
+
+      mainContentEl.innerHTML = `
+        <div class="river-header-card">
+          <div class="river-title-row">
+            <div>
+              <h1 class="river-main-title">${river.name}</h1>
+              <div class="river-tags">
+                <span class="badge ${river.status === 'Permission needed' ? 'badge-permission' : 'badge-needed'}">${river.status}</span>
+                <span class="tag">📍 ${river.drainage}</span>
+                ${river.source ? `<a href="${river.source}" target="_blank" class="tag" style="color: var(--accent-cyan); text-decoration: none;">🔗 Source Lead</a>` : ''}
+              </div>
+            </div>
+            <div>
+              <a href="${river.route}" target="_blank" class="btn btn-secondary">Open Live Guide ↗</a>
+            </div>
+          </div>
+
+          <div class="reach-location-box">
+            <strong>Target Reach / Feature:</strong> ${river.location}
+            ${river.credit ? `<br><strong>Lead Attribution / Credit:</strong> ${river.credit} (${river.license})` : ''}
+          </div>
+
+          ${river.guideText ? `
+            <details class="guide-accordion">
+              <summary>📖 Original Guide Text & Description (Click to expand)</summary>
+              <div class="guide-text-body">${river.guideText}</div>
+            </details>
+          ` : ''}
+        </div>
+
+        <section id="upload-panel" class="river-header-card">
+          <h2>Guide photograph</h2><p>Representative photograph · ${picturedRivers[river.slug]}</p>
+          <img src="/river-photos/${river.slug}.webp" alt="${picturedRivers[river.slug]}" style="max-width:100%;width:540px;aspect-ratio:1.65;object-fit:cover">
+          <p><a class="btn btn-secondary" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(river.name+' aguas blancas Chile')}">Search for whitewater photos ↗</a></p>
+          <label>Upload photos or reference ideas <input type="file" multiple accept="image/jpeg,image/png,image/webp" id="reference-file"></label>
+          <p>Drop files here to keep them in this browser. Export JSON includes the originals.</p>
+          <div class="candidates-grid" id="upload-list"></div>
+        </section>
+        ${hasCandidates ? candidatesHtml : ''}
+
+        <div class="feedback-drawer">
+          <div class="feedback-header">
+            <div class="feedback-title">River Review & Feedback Notes</div>
+            <div class="feedback-status-group">
+              <button class="btn ${fb.verdict === 'approved' ? 'btn-success active' : 'btn-secondary'}" onclick="setVerdict('${river.slug}', 'approved')">✓ Approve</button>
+              <button class="btn ${fb.verdict === 'revision' ? 'btn-amber active' : 'btn-secondary'}" onclick="setVerdict('${river.slug}', 'revision')">⚡ Request Revision</button>
+              <button class="btn ${fb.verdict === 'searching' ? 'btn-secondary active' : 'btn-secondary'}" onclick="setVerdict('${river.slug}', 'searching')">🔍 Keep Searching</button>
+            </div>
+          </div>
+          <textarea class="feedback-textarea" id="feedback-notes" placeholder="Add any notes, prompt tweaks, or editorial instructions for ${river.name}... (auto-saved)">${fb.notes || ''}</textarea>
+        </div>
+      `;
+
+      mountUploads(river);
+      const cropBtn = document.getElementById('toggle-ratio-crop');
+      const fullBtn = document.getElementById('toggle-ratio-full');
+      if (cropBtn && fullBtn) {
+        cropBtn.addEventListener('click', () => { cropMode = 'crop'; renderMain(); });
+        fullBtn.addEventListener('click', () => { cropMode = 'full'; renderMain(); });
+      }
+
+      const notesEl = document.getElementById('feedback-notes');
+      if (notesEl) {
+        notesEl.addEventListener('input', (e) => {
+          saveFeedback(river.slug, { notes: e.target.value });
+        });
+      }
+    }
+
+    window.selectCandidate = function(slug, candidateId) {
+      const fb = feedbackStore[slug] || {};
+      const newCand = fb.approvedCandidate === candidateId ? null : candidateId;
+      saveFeedback(slug, {
+        approvedCandidate: newCand,
+        verdict: newCand ? 'approved' : fb.verdict
+      });
+      renderMain();
+      showToast(newCand ? 'Candidate approved!' : 'Approval cleared');
+    };
+
+    window.setVerdict = function(slug, verdict) {
+      const fb = feedbackStore[slug] || {};
+      const newVerdict = fb.verdict === verdict ? null : verdict;
+      saveFeedback(slug, { verdict: newVerdict });
+      renderMain();
+      showToast('Verdict set: ' + (newVerdict || 'Cleared'));
+    };
+
+    window.openLightbox = function(src) {
+      modalImg.src = src;
+      lightboxModal.classList.add('open');
+    };
+
+    modalClose.addEventListener('click', () => lightboxModal.classList.remove('open'));
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.remove('open');
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderSidebar();
+    });
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeFilter = tab.getAttribute('data-filter');
+        renderSidebar();
+      });
+    });
+
+    document.getElementById('btn-copy-feedback').addEventListener('click', () => {
+      let md = '# Photo Desk Feedback Report\n\n';
+      md += `Generated: ${new Date().toLocaleString()}\n\n`;
+      let count = 0;
+
+      RIVERS.forEach(r => {
+        const fb = feedbackStore[r.slug];
+        if (fb && (fb.verdict || fb.approvedCandidate || fb.notes)) {
+          count++;
+          md += `### ${r.name} (${r.slug})\n`;
+          if (fb.verdict) md += `- **Verdict:** ${fb.verdict}\n`;
+          if (fb.approvedCandidate) md += `- **Selected Candidate:** ${fb.approvedCandidate}\n`;
+          if (fb.notes) md += `- **Feedback Notes:** ${fb.notes}\n`;
+          md += '\n';
+        }
+      });
+
+      if (count === 0) {
+        md += '*No specific feedback recorded yet. Estero Coilaco Candidate 1 and Candidate 2 are ready for review.*\n';
+      }
+
+      navigator.clipboard.writeText(md).then(() => {
+        showToast('📋 Feedback Report copied to clipboard!');
+      }).catch(() => {
+        showToast('Could not copy to clipboard');
+      });
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', async () => {
+      let uploads;
+      try { uploads=await Promise.all((await uploadedPhotos()).map(async ({file,...item})=>({...item,original:await asDataURL(file)}))); }
+      catch { showToast('Could not read the saved uploads.'); return; }
+      const blob = new Blob([JSON.stringify({...feedbackStore,_uploads:uploads}, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'roc-photo-desk-feedback.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    updateStats();
+    renderSidebar();
+    renderMain();
+  </script>
+</body>
+</html>

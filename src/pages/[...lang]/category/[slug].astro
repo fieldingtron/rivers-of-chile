@@ -39,7 +39,7 @@ const description = es
   ? `Explora las entradas sobre ${category.name}${listing ? ', entre ellas ' + listing : ''}.`
   : `Browse entries for ${category.name}${listing ? ', including ' + listing : ''}.`;
 ---
-<BaseLayout title={category.name} description={description}>
+<BaseLayout mainClass="river-browser" title={category.name} description={description}>
   <h1 class="page-title">{category.name}</h1>
   <p class="lede">{posts.length} {es ? (posts.length === 1 ? 'entrada' : 'entradas') : (posts.length === 1 ? 'entry' : 'entries')}</p>
   <nav class="browse-links" aria-label={es ? 'Explorar ríos' : 'Browse rivers'}>

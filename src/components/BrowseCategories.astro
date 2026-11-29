@@ -16,7 +16,7 @@ const groups = categories
   .filter(c => by === 'region' ? c.type === 'region' : /^class-\d+$/.test(c.slug))
   .map(category => ({ category, members: rivers.filter(p => (by === 'region' ? guideRegions(p) : guideClasses(p)).includes(category.slug)) }))
   .filter(g => g.members.length)
-  .sort((a,b) => by === 'region' ? order.indexOf(a.category.slug) - order.indexOf(b.category.slug) : a.category.name.localeCompare(b.category.name, spanish ? 'es' : 'en', {numeric:true}));
+  .sort((a,b) => by === 'region' ? order.indexOf(a.category.slug) - order.indexOf(b.category.slug) : a.category.slug.localeCompare(b.category.slug));
 const title = by === 'region' ? t('Rivers by region', 'Ríos por región') : t('Rivers by difficulty', 'Ríos por dificultad');
 const description = by === 'region' ? t('Browse whitewater guides by region in Chile.', 'Explora las guías de aguas bravas de Chile por región.') : t('Browse river guides in Chile by whitewater class.', 'Explora las guías de ríos de Chile por clase de dificultad.');
 const details: Record<string, string> = {
@@ -35,7 +35,7 @@ const cards = groups.map(({category, members}) => {
   return {category, total:members.length, place: by === 'region' ? regionLabel(cover) : null, image:riverPhoto(cover)?.listing};
 });
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout mainClass="river-browser" title={title} description={description}>
   <h1 class="page-title">{title}</h1>
   <ul class="categories">
     {cards.map(({category,total,image,place}) => <li><a href={href('/category/' + category.slug + '/')}>
