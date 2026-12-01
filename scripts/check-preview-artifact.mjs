@@ -40,7 +40,7 @@ assert.match(river, /Reserva Nacional Malleco/i, 'River body did not render');
 assert.doesNotMatch(river, /migrated-media/, 'Built river page still contains /migrated-media/ in a URL');
 
 const colorado = read('rio-colorado/index.html');
-assert.match(colorado, /riversofchile-images\.pages\.dev\//, 'River images were not rewritten to the R2 image origin');
+assert.match(colorado, /images\.riversofchile\.com\//, 'River images were not rewritten to the R2 image origin');
 assert.match(colorado, /id="lightbox"/, 'Rio Colorado is missing the lightbox');
 assert.match(colorado, /data-lightbox/, 'Rio Colorado images are not wired to the lightbox');
 assert.match(colorado, /srcset="/, 'Rio Colorado images are missing srcset');

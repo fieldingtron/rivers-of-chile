@@ -23,10 +23,14 @@ function mediaHeaders(type, production) {
   return headers;
 }
 
-function cacheHeaders(h, immutable) {
-  h.set('Cache-Control', immutable
-    ? 'public, max-age=31536000, immutable'
-    : 'public, max-age=31536000, immutable');
+function noStoreHeaders(contentType) {
+  const h = baseHeaders(contentType);
+  h.set('Cache-Control', 'no-store');
+  return h;
+}
+
+function cacheHeaders(h) {
+  h.set('Cache-Control', 'public, max-age=31536000, immutable');
   return h;
 }
 
@@ -77,7 +81,7 @@ async function resolveHead(bucket, key) {
 async function handle(context) {
   const method = context.request.method;
   if (method !== 'GET' && method !== 'HEAD') {
-    const h = cacheHeaders(baseHeaders('text/plain; charset=utf-8'));
+    const h = noStoreHeaders('text/plain; charset=utf-8');
     h.set('Allow', 'GET, HEAD');
     return new Response('Method not allowed', { status: 405, headers: h });
   }
@@ -87,33 +91,45 @@ async function handle(context) {
   if (!key || key.endsWith('/')) {
     return new Response('Not found', {
       status: 404,
-      headers: cacheHeaders(baseHeaders('text/plain; charset=utf-8'))
+      headers: noStoreHeaders('text/plain; charset=utf-8')
     });
   }
   if (!context.env.MEDIA) {
     return new Response('Media binding is not configured', {
       status: 503,
-      headers: cacheHeaders(baseHeaders('text/plain; charset=utf-8'))
+      headers: noStoreHeaders('text/plain; charset=utf-8')
     });
+  }
+
+  const production = context.env.RIVER_PRODUCTION === '1';
+  const rangeHeader = context.request.headers.get('Range');
+  const cache = !rangeHeader && typeof caches !== 'undefined' ? caches.default : null;
+  let cacheKey = null;
+  if (cache) {
+    const reqUrl = new URL(context.request.url);
+    cacheKey = new Request(`${reqUrl.origin}${reqUrl.pathname}?v=${production ? '1' : '0'}`, { method: 'GET' });
+    const cached = await cache.match(cacheKey);
+    if (cached) {
+      if (method === 'HEAD') return new Response(null, { status: cached.status, headers: cached.headers });
+      return cached;
+    }
   }
 
   const found = await resolveHead(context.env.MEDIA, key);
   if (!found) {
     return new Response('Not found', {
       status: 404,
-      headers: cacheHeaders(baseHeaders('text/plain; charset=utf-8'))
+      headers: noStoreHeaders('text/plain; charset=utf-8')
     });
   }
 
   const size = Number(found.head.size) || 0;
   const type = found.head.httpMetadata?.contentType || 'application/octet-stream';
-  const production = context.env.RIVER_PRODUCTION === '1';
-  const rangeHeader = context.request.headers.get('Range');
 
   if (rangeHeader) {
     const range = parseRange(rangeHeader, size);
     if (!range || range.unsatisfiable) {
-      const h = cacheHeaders(baseHeaders(type));
+      const h = noStoreHeaders(type);
       h.set('Content-Range', `bytes */${size}`);
       return new Response(method === 'HEAD' ? null : 'Range not satisfiable', {
         status: 416,
@@ -128,18 +144,20 @@ async function handle(context) {
     if (method !== 'HEAD' && !object) {
       return new Response('Not found', {
         status: 404,
-        headers: cacheHeaders(baseHeaders('text/plain; charset=utf-8'))
+        headers: noStoreHeaders('text/plain; charset=utf-8')
       });
     }
     const h = mediaHeaders(type, production);
     h.set('Content-Range', `bytes ${range.start}-${range.end}/${size}`);
     h.set('Content-Length', String(range.length));
+    if (found.head.httpEtag) h.set('ETag', found.head.httpEtag);
     const body = method === 'HEAD' ? null : object.body;
     return new Response(body, { status: 206, headers: h });
   }
 
   const h = mediaHeaders(type, production);
   h.set('Content-Length', String(size));
+  if (found.head.httpEtag) h.set('ETag', found.head.httpEtag);
   if (method === 'HEAD') {
     return new Response(null, { status: 200, headers: h });
   }
@@ -147,10 +165,12 @@ async function handle(context) {
   if (!object) {
     return new Response('Not found', {
       status: 404,
-      headers: cacheHeaders(baseHeaders('text/plain; charset=utf-8'))
+      headers: noStoreHeaders('text/plain; charset=utf-8')
     });
   }
-  return new Response(object.body, { status: 200, headers: h });
+  const response = new Response(object.body, { status: 200, headers: h });
+  if (cache && cacheKey) context.waitUntil(cache.put(cacheKey, response.clone()));
+  return response;
 }
 
 export async function onRequestGet(context) {

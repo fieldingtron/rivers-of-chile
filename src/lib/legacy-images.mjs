@@ -7,7 +7,7 @@ import path from 'node:path';
 import { assetBySha, assetByKey } from './file-registry.mjs';
 
 const DEFAULT_MANIFEST = path.resolve('data/images/manifest-v1.json');
-const DEFAULT_BASE = 'https://riversofchile-images.pages.dev';
+const DEFAULT_BASE = 'https://images.riversofchile.com';
 
 export function loadImageManifest(file = process.env.ROC_IMAGE_MANIFEST || DEFAULT_MANIFEST) {
   if (!file || !fs.existsSync(file)) return null;
@@ -45,8 +45,10 @@ export function assetFor(manifest, url) {
     return live ? { ...base, alt: live.alt, caption: live.caption, variants: live.variants?.length ? live.variants : base.variants } : base;
   }
   // Public R2 URLs (Directus files): <base>/<filename_disk> or any variant key.
-  const origin = publicBase(manifest);
-  if (String(url).startsWith(`${origin}/`)) return assetByKey(String(url).slice(origin.length + 1).split('?')[0]);
+  for (const origin of [publicBase(manifest), 'https://images.riversofchile.com', 'https://riversofchile-images.pages.dev']) {
+    const prefix = `${String(origin).replace(/\/$/, '')}/`;
+    if (String(url).startsWith(prefix)) return assetByKey(String(url).slice(prefix.length).split('?')[0]);
+  }
   return undefined;
 }
 
