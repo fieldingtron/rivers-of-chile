@@ -1,11 +1,11 @@
 ---
 import { createSiteUI } from '../site-ui';
 import Footer from '../Footer.astro';
+import HomeIntro from '../HomeIntro.astro';
 import LanguagePicker from '../LanguagePicker.astro';
 import { taxonomyName } from '../../lib/spanish';
 const navigationLabels: Record<string, string> = {"Rivers": "Ríos", "Region":"Región", "Difficulty":"Dificultad", "Map": "Mapa", "First descents": "Primeros descensos", "Dedication": "Dedicatoria", "Authors": "Autores"};
 const { t, href, spanish } = createSiteUI(Astro.url.pathname);
-import HomeLinks from '../HomeLinks.astro';
 import { regionLabel, regionList, excerptOf, imageAt, fullImage, popularRivers, SITE_NAV, guideClasses } from '../../lib/home';
 const { posts } = Astro.props;
 const rivers = posts.filter((p: any) => p.kind === 'river');
@@ -23,7 +23,7 @@ const classes = [
 ---
 <header class="top">
   <a class="logo" href={href("/")}>RIVERS <b>OF</b> CHILE</a>
-  <nav>{SITE_NAV.map((l) => <a href={href(l.href)}>{t(l.label, navigationLabels[l.label] || l.label)}</a>)}<HomeLinks /><LanguagePicker compact /></nav>
+  <nav>{SITE_NAV.map((l) => <a href={href(l.href)}>{t(l.label, navigationLabels[l.label] || l.label)}</a>)}<LanguagePicker compact /></nav>
 </header>
 <section class="hero" style={`background-image: linear-gradient(180deg, rgba(8,16,16,.55) 0%, rgba(8,16,16,.25) 40%, rgba(8,16,16,.88) 100%), url(${imageAt(hero.featured_image_url, 1200)})`}>
   <div class="hero-in">
@@ -43,6 +43,7 @@ const classes = [
   <div><b>V</b><span>{t("top class on record", "máxima dificultad registrada")}</span></div>
 </section>
 <main>
+  <section class="block"><HomeIntro riverCount={rivers.length} id="b-intro-heading" /></section>
   <section class="block">
     <div class="head"><h2>{t("Rivers by region", "Ríos por región")}</h2><p>{t("North to south along the Andes", "De norte a sur por los Andes")}</p></div>
     <ol class="rail">
@@ -89,7 +90,7 @@ const classes = [
 </main>
 <Footer />
 <style>
-  :global(body.v-b) { background: #0d1717; color: #e8efee; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  :global(:root[data-look="2"] body.home-page) { background: #0d1717; color: #e8efee; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
   .top { position: absolute; z-index: 5; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px 36px; flex-wrap: wrap; gap: 12px; }
   .logo { color: #fff; letter-spacing: .22em; font-weight: 600; font-size: 14px; } .logo b { color: #f08a3c; font-weight: 600; }
   .top nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; } .top nav a { color: #e8efee; font-size: 14px; opacity: .9; } .top nav a:hover { opacity: 1; color: #f08a3c; }
@@ -105,6 +106,7 @@ const classes = [
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: #12201f; border-bottom: 1px solid #1f3332; }
   .stats div { padding: 26px 36px; border-right: 1px solid #1f3332; } .stats b { display: block; font-size: 34px; color: #f08a3c; } .stats span { color: #93aaa7; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; }
   main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 72px; }
+  main { --intro-ink: #fff; --intro-muted: #b4c6c3; --intro-line: #1f3332; --intro-accent: #f08a3c; }
   .block { padding: 44px 0 8px; }
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid #1f3332; padding-bottom: 10px; }
   .head h2 { margin: 0; font-size: 26px; color: #fff; } .head p, .head a { color: #93aaa7; margin: 0; font-size: 14px; } .head a:hover { color: #f08a3c; }

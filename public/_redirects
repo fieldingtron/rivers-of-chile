@@ -599,3 +599,13 @@
 /tag/whitewater-guide /rivers/ 301
 /tag/whitewater-guide/ /rivers/ 301
 /tag/whitewater/ /rivers/ 301
+
+# Retired home-page look previews; the look is now chosen in the footer.
+/home-2/ / 301
+/home-2 / 301
+/es/home-2/ /es/ 301
+/es/home-2 /es/ 301
+/home-3/ / 301
+/home-3 / 301
+/es/home-3/ /es/ 301
+/es/home-3 /es/ 301

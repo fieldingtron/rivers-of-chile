@@ -1,11 +1,11 @@
 ---
 import { createSiteUI } from '../site-ui';
 import Footer from '../Footer.astro';
+import HomeIntro from '../HomeIntro.astro';
 import LanguagePicker from '../LanguagePicker.astro';
 import { guideHeading } from '../../lib/guide-seo';
 import { taxonomyName } from '../../lib/spanish';
 const { t, href, spanish } = createSiteUI(Astro.url.pathname);
-import HomeLinks from '../HomeLinks.astro';
 import { regionLabel, regionGuideLabel, excerptOf, initials, authorLabel, imageAt, popularRivers, classBadgeColor, authorPhoto } from '../../lib/home';
 const { posts } = Astro.props;
 const rivers = posts.filter((p: any) => p.kind === 'river');
@@ -23,21 +23,22 @@ const index = rivers.map((p: any) => ({ t: guideHeading(p.slug,p.title), area: r
       <a href={href("/region/")}>{t("Region", "Región")}</a>
       <a href={href("/class/")}>{t("Difficulty", "Dificultad")}</a>
       <a href={href("/map-of-chile/")}>{t("Map", "Mapa")}</a>
-      <a href="#search">{t("Search", "Buscar")}</a>
-      <HomeLinks compact /><LanguagePicker compact />
+      <a href="#a-search">{t("Search", "Buscar")}</a>
+      <LanguagePicker compact />
     </nav>
   </div>
 </header>
 <section class="strip">
   <div class="strip-in">
-    <form id="search" class="search" role="search" onsubmit="return false">
-      <input id="q" type="search" placeholder={t("Search rivers, regions or class…","Busca por río, región o clase…")} autocomplete="off" aria-label={t("Search river guides","Buscar guías de ríos")} />
+    <form id="a-search" class="search" role="search" onsubmit="return false">
+      <input id="a-q" type="search" placeholder={t("Search rivers, regions or class…","Busca por río, región o clase…")} autocomplete="off" aria-label={t("Search river guides","Buscar guías de ríos")} />
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </form>
-    <ul id="results" class="results" hidden></ul>
+    <ul id="a-results" class="results" hidden></ul>
   </div>
 </section>
 <main>
+  <HomeIntro riverCount={rivers.length} id="a-intro-heading" />
   <div class="head"><h2>{t("Popular Rivers", "Ríos populares")}</h2><a href={href("/rivers/")}>{t("All river guides","Todas las guías de ríos")}</a></div>
   <div class="grid">
     {popular.map((p: any) => {
@@ -71,10 +72,10 @@ const index = rivers.map((p: any) => ({ t: guideHeading(p.slug,p.title), area: r
   </div>
 </main>
 <Footer />
-<script type="application/json" id="idx" set:html={JSON.stringify(index).replaceAll('<', '\\u003c')} />
+<script type="application/json" id="a-idx" set:html={JSON.stringify(index).replaceAll('<', '\\u003c')} />
 <script define:vars={{ spanish }}>
-  const idx = JSON.parse(document.getElementById('idx').textContent);
-  const q = document.getElementById('q'), out = document.getElementById('results');
+  const idx = JSON.parse(document.getElementById('a-idx').textContent);
+  const q = document.getElementById('a-q'), out = document.getElementById('a-results');
   const fold = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   q.addEventListener('input', () => {
     const v = fold(q.value.trim());
@@ -96,7 +97,7 @@ const index = rivers.map((p: any) => ({ t: guideHeading(p.slug,p.title), area: r
   });
 </script>
 <style>
-  :global(body.v-a) { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: #f3f4f6; color: #111827; margin: 0; }
+  :global(:root[data-look="1"] body.home-page) { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: #f3f4f6; color: #111827; margin: 0; }
   .nav { background: #111827; color: #fff; }
   .nav-in { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 18px; letter-spacing: .01em; text-decoration: none; }
@@ -117,6 +118,7 @@ const index = rivers.map((p: any) => ({ t: guideHeading(p.slug,p.title), area: r
   .results .none { padding: 12px; color: #6b7280; }
   .logo h1 { margin: 0; font: inherit; }
   main { max-width: 1180px; margin: 0 auto; padding: 0 24px 64px; }
+  main { --intro-ink: #111827; --intro-muted: #4b5563; --intro-line: #d1d5db; --intro-accent: #111827; }
   .head { margin: 0 0 22px; padding-top: 36px; border-bottom: 1px solid #d1d5db; }
   .head h2 { margin: 0 0 10px; font-size: 28px; font-weight: 800; color: #111; letter-spacing: -.01em; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }

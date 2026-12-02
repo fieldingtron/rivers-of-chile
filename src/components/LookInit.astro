@@ -1,0 +1,6 @@
+---
+// Applies the visitor's saved look before first paint. Looks are 1-3; 1 is the default.
+---
+<script is:inline>
+  try { var l = localStorage.getItem('roc-look'); if (/^[1-3]$/.test(l)) document.documentElement.dataset.look = l; } catch (e) {}
+</script>

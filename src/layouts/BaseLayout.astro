@@ -1,5 +1,5 @@
 ---
-import LookPreference from '../components/LookPreference.astro';
+import LookInit from '../components/LookInit.astro';
 import LanguageChooser from '../components/LanguageChooser.astro';
 import LanguagePreference from '../components/LanguagePreference.astro';
 import { languageForPath } from '../lib/languages';
@@ -24,11 +24,11 @@ interface Props {
 const { title, description, canonical, type, image, imageAlt } = Astro.props;
 ---
 <!doctype html>
-<html lang={languageForPath(Astro.url.pathname)}>
+<html lang={languageForPath(Astro.url.pathname)} data-look="1">
   <head>
     {Astro.props.openLinksInNewWindow && <base target="_blank" />}
     <SEO title={title} description={description} canonical={canonical} type={type} image={image} imageAlt={imageAlt} />
-    <LookPreference />
+    <LookInit />
     <LanguagePreference />
   </head>
   <body>

@@ -1,0 +1,31 @@
+---
+import { createSiteUI } from './site-ui';
+const { t } = createSiteUI(Astro.url.pathname);
+---
+<fieldset class="look-picker">
+  <legend>{t('Site look', 'Estilo del sitio')}</legend>
+  {[1, 2, 3].map((n) => <label><input type="radio" data-look-choice value={String(n)} /> <span>{n}</span></label>)}
+</fieldset>
+<script>
+  const root = document.documentElement;
+  // Each footer gets its own radio group; one shared name would let only a single footer stay checked.
+  document.querySelectorAll<HTMLFieldSetElement>('.look-picker').forEach((box, i) => {
+    box.querySelectorAll('input').forEach((input) => { input.name = `roc-look-${i}`; });
+  });
+  const sync = () => document.querySelectorAll<HTMLInputElement>('input[data-look-choice]')
+    .forEach((i) => { i.checked = i.value === root.dataset.look; });
+  sync();
+  document.addEventListener('change', (e) => {
+    const input = e.target as HTMLInputElement;
+    if (!input?.matches?.('input[data-look-choice]')) return;
+    root.dataset.look = input.value;
+    try { localStorage.setItem('roc-look', input.value); } catch {}
+    sync();
+  });
+</script>
+<style>
+  .look-picker { display:flex; align-items:center; gap:.9rem; margin:0; padding:0; border:0; font:500 .85rem system-ui,sans-serif; }
+  legend { float:left; padding:0 .9rem 0 0; opacity:.8; }
+  label { display:inline-flex; align-items:center; gap:.3rem; cursor:pointer; }
+  input { accent-color: currentColor; }
+</style>

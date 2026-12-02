@@ -10,7 +10,6 @@ const links = [
   { href: '/class/', label: 'Difficulty' },
   { href: '/map-of-chile/', label: 'Map' },
 ];
-import HomeLinks from './HomeLinks.astro';
 ---
 <header class="site-header">
   <div class="site-header-inner">
@@ -22,7 +21,7 @@ import HomeLinks from './HomeLinks.astro';
       {links.map((link) => (
         <a href={href(link.href)} aria-current={path === href(link.href) ? 'page' : undefined}>{t(link.label, navigationLabels[link.label] || link.label)}</a>
       ))}
-      <HomeLinks compact /><LanguagePicker compact />
+      <LanguagePicker compact />
     </nav>
   </div>
 </header>

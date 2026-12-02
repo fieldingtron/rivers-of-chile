@@ -1,6 +1,7 @@
 ---
 import { createSiteUI } from './site-ui';
 import LanguagePicker from './LanguagePicker.astro';
+import LookPicker from './LookPicker.astro';
 const { t, href } = createSiteUI(Astro.url.pathname);
 const groups = [
   [[ '/history-of-first-descents/', 'First descents', 'Primeros descensos' ], [ '/hardcopy-guidebook/', 'Printed guidebook', 'Guía impresa' ]],
@@ -13,12 +14,13 @@ const groups = [
     <nav aria-label={t('Footer', 'Pie de página')}>
       {groups.map(group => <div>{group.map(([path, en, es]) => <a href={href(path)}>{t(en, es)}</a>)}</div>)}
     </nav>
-    <LanguagePicker compact />
+    <div class="pickers"><LanguagePicker compact /><LookPicker /></div>
   </div>
 </footer>
 <style>
   .field-footer { background: #17242c; color: #fff; font: 0.92rem/1.5 system-ui,sans-serif; }
   .inner { max-width: 1180px; margin: auto; display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem 2rem; padding: 2rem 1.25rem; }
+  .pickers { display: grid; gap: .75rem; justify-items: start; }
   strong { font-size: 1.15rem; }
   nav, nav div { display: flex; flex-wrap: wrap; gap: .55rem 1.1rem; }
   nav { flex-direction: column; }

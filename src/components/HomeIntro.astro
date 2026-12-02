@@ -1,0 +1,23 @@
+---
+import { createSiteUI } from './site-ui';
+interface Props { riverCount?: number; id?: string }
+const { riverCount, id = 'intro-heading' } = Astro.props;
+const { t } = createSiteUI(Astro.url.pathname);
+---
+<section class="intro" aria-labelledby={id}>
+  <h2 id={id}>{t('Whitewater kayaking in Chile', 'Kayak en aguas bravas en Chile')}</h2>
+  <p>{t(
+    'Chile is a long, narrow ribbon of mountains running from the Atacama desert down to Patagonia, and almost every river on it falls steeply from the Andes to the Pacific. The result is some of the most varied whitewater in South America, from technical creeks in the central valleys to big, glacier-fed rivers in the south.',
+    'Chile es una larga y angosta franja de montañas que va del desierto de Atacama hasta la Patagonia, y casi todos sus ríos caen con fuerza desde los Andes hasta el Pacífico. El resultado es una de las aguas bravas más variadas de Sudamérica, desde esteros técnicos en los valles centrales hasta grandes ríos glaciares en el sur.'
+  )}</p>
+  <p>{t(
+    `Rivers of Chile collects first-hand reports${riverCount ? ` on ${riverCount} rivers` : ''}, written by the kayakers who ran them: where to put in and take out, what class to expect, the best season and photographs. Browse by region or difficulty, search for a river, or open the map.`,
+    `Rivers of Chile reúne relatos de primera mano${riverCount ? ` de ${riverCount} ríos` : ''}, escritos por los kayakistas que los navegaron: dónde entrar y salir, qué clase esperar, la mejor temporada y fotografías. Explora por región o dificultad, busca un río o abre el mapa.`
+  )}</p>
+</section>
+<style>
+  .intro { margin: 0 0 1.5rem; padding-top: 2rem; border-bottom: 1px solid var(--intro-line, currentColor); padding-bottom: 1.5rem; }
+  h2 { margin: 0 0 .75rem; font-size: 1.6rem; color: var(--intro-ink, inherit); }
+  p { margin: 0 0 .8em; max-width: 46rem; line-height: 1.65; color: var(--intro-muted, inherit); }
+  p:last-child { margin-bottom: 0; }
+</style>
