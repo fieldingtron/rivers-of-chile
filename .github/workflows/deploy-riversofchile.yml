@@ -37,11 +37,17 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build from live Directus
-        run: pnpm build && pnpm check
+        run: |
+          if [[ -z "$PUBLIC_TURNSTILE_SITE_KEY" ]]; then
+            echo 'Set the PUBLIC_TURNSTILE_SITE_KEY repository variable before deploying.' >&2
+            exit 1
+          fi
+          pnpm build && pnpm check
         env:
           RIVER_PRODUCTION: ${{ vars.RIVER_PRODUCTION }}
           DIRECTUS_URL: https://content.fieldsmarshall.com
           DIRECTUS_BUILD_TOKEN: ${{ secrets.DIRECTUS_BUILD_TOKEN }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
 
       - name: Configure private form delivery
         run: printf '%s' "$DIRECTUS_FORM_TOKEN" | pnpm exec wrangler pages secret put DIRECTUS_FORM_TOKEN --project-name=riversofchile

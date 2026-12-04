@@ -45,6 +45,12 @@ DIRECTUS_ADMIN_TOKEN=… pnpm directus:import
 
 See `.env.example`. Never prefix secrets with `PUBLIC_`.
 
+## Turnstile for comments
+
+River comments use the Managed widget shared with Peru Whitewater. The comment endpoint verifies the `river_comment` action and the request hostname before sending a comment to Directus for moderation.
+
+The GitHub Actions variable `PUBLIC_TURNSTILE_SITE_KEY` provides the public key at build time. The `riversofchile` Pages project holds `TURNSTILE_SECRET_KEY` as an encrypted production binding. Update the bindings in both Pages projects if the shared widget key is rotated. Builds without a public key still display existing comments and disable new submissions.
+
 ## Images
 
 WordPress media is downloaded read-only, processed, and uploaded to the
